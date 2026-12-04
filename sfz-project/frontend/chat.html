@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙芳卓 | 学号：24002120318
+  时间：2026-11-25 | 大模型：GLM-5.3-Flash
+  AI 聊天页（任务二改造：中华美食街在线客服"小灶"；任务三：多平台热切换下拉框）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中华美食街在线客服 | 孙芳卓的课程作业项目</title>
+  <link rel="stylesheet" href="css/sfz_style.css">
+  <link rel="stylesheet" href="css/sfz_chat.css">
+</head>
+<body>
+  <main class="sfz_main">
+    <header class="sfz_hero sfz_chat_hero">
+      <a class="sfz_home_link" href="index.html">← 返回首页</a>
+      <h1 class="sfz_title sfz_chat_title">中华美食街在线客服</h1>
+      <p class="sfz_subtitle">智能客服"小灶"为您服务：只回答营业时间、招牌菜、配送范围三类问题</p>
+      <!-- 后端接口链接 + 平台切换 -->
+      <div class="sfz_api_bar">
+        <span class="sfz_api_label">数据接口：</span>
+        <a class="sfz_api_link" href="/api/ai/chat" target="_blank">POST /api/ai/chat</a>
+        <span class="sfz_api_tip">（控制台输出每次发送与接收的数据）</span>
+      </div>
+      <div class="sfz_platform_bar">
+        <label class="sfz_platform_label" for="sfz_platform_select">AI 平台：</label>
+        <select id="sfz_platform_select" class="sfz_platform_select"></select>
+        <span id="sfz_platform_status" class="sfz_platform_status"></span>
+      </div>
+    </header>
+
+    <!-- 聊天窗口 -->
+    <section class="sfz_nav sfz_chat_wrap">
+      <div id="sfz_chat_box" class="sfz_chat_box">
+        <!-- 欢迎语 -->
+        <div class="sfz_msg sfz_msg_ai">
+          <div class="sfz_msg_avatar">灶</div>
+          <div class="sfz_msg_bubble">欢迎光临中华美食街！我是客服小灶，只回答营业时间、招牌菜、配送范围这三类问题，其他需求请您留言哦~</div>
+        </div>
+      </div>
+      <div class="sfz_chat_tools">
+        <button id="sfz_chat_clear" class="sfz_chat_clear" type="button">清空对话</button>
+      </div>
+      <div class="sfz_chat_input_bar">
+        <textarea id="sfz_chat_input" class="sfz_chat_input" rows="1"
+          placeholder="如：今天几点营业？招牌菜有什么？能配送到人民路吗？"></textarea>
+        <button id="sfz_chat_send" class="sfz_chat_send" type="button">发送</button>
+      </div>
+    </section>
+
+    <footer class="sfz_footer">© 2026 孙芳卓 · 24002120318</footer>
+  </main>
+
+  <script src="js/sfz_chat.js"></script>
+</body>
+</html>

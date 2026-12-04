@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙芳卓 | 学号：24002120318
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  每日开运测算页（仿"测测"App）：问 AI 今天适合什么颜色的衣服、什么材质的配饰等
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日开运测算 | 孙芳卓</title>
+    <link rel="stylesheet" href="css/sfz_style.css">
+    <link rel="stylesheet" href="css/sfz_fortune.css">
+</head>
+<body>
+    <div class="sfz_stars" id="sfz_stars"></div>
+
+    <div class="sfz_fortune_wrap">
+        <a class="sfz_home_link" href="index.html">← 返回首页</a>
+
+        <header class="sfz_fortune_head">
+            <div class="sfz_moon">🌙</div>
+            <h1 class="sfz_fortune_title">每日开运测算</h1>
+            <p class="sfz_fortune_sub">星语 · 你的今日穿搭开运顾问</p>
+        </header>
+
+        <section class="sfz_input_card">
+            <div class="sfz_optional_row">
+                <label class="sfz_field">
+                    <span class="sfz_field_label">生日（选填）</span>
+                    <input type="date" id="sfz_birthday">
+                </label>
+                <label class="sfz_field">
+                    <span class="sfz_field_label">星座（选填）</span>
+                    <select id="sfz_zodiac">
+                        <option value="">不透露</option>
+                        <option>白羊座</option><option>金牛座</option><option>双子座</option>
+                        <option>巨蟹座</option><option>狮子座</option><option>处女座</option>
+                        <option>天秤座</option><option>天蝎座</option><option>射手座</option>
+                        <option>摩羯座</option><option>水瓶座</option><option>双鱼座</option>
+                    </select>
+                </label>
+            </div>
+
+            <textarea id="sfz_question" rows="3"
+                placeholder="问问星语：今天适合什么颜色的衣服？什么材质的配饰？……"></textarea>
+
+            <div class="sfz_chips" id="sfz_chips">
+                <button class="sfz_chip" data-q="今天适合什么颜色的衣服？">🎨 今天适合什么颜色的衣服</button>
+                <button class="sfz_chip" data-q="今天适合戴什么材质的配饰？">💍 什么材质的配饰适合我</button>
+                <button class="sfz_chip" data-q="今天的整体运势和幸运数字是什么？">🍀 今日运势与幸运数字</button>
+                <button class="sfz_chip" data-q="今天穿什么材质的上衣和用什么颜色的包更好？">👜 衣服材质与包包颜色</button>
+            </div>
+
+            <button class="sfz_ask_btn" id="sfz_ask_btn">✨ 开始测算</button>
+            <p class="sfz_status" id="sfz_status"></p>
+        </section>
+
+        <section class="sfz_result" id="sfz_result" hidden>
+            <p class="sfz_greeting" id="sfz_greeting"></p>
+
+            <div class="sfz_result_block" id="sfz_colors_block">
+                <h2 class="sfz_block_title">幸运色</h2>
+                <div class="sfz_swatches" id="sfz_swatches"></div>
+            </div>
+
+            <div class="sfz_result_block sfz_avoid" id="sfz_avoid_color_block">
+                <h2 class="sfz_block_title">慎用色</h2>
+                <div class="sfz_avoid_item" id="sfz_avoid_color"></div>
+            </div>
+
+            <div class="sfz_result_block" id="sfz_materials_block">
+                <h2 class="sfz_block_title">配饰材质建议</h2>
+                <div class="sfz_materials" id="sfz_materials"></div>
+                <p class="sfz_avoid_material" id="sfz_avoid_material"></p>
+            </div>
+
+            <div class="sfz_result_block" id="sfz_scores_block">
+                <h2 class="sfz_block_title">今日指数</h2>
+                <div class="sfz_scores" id="sfz_scores"></div>
+            </div>
+
+            <div class="sfz_footer_row">
+                <div class="sfz_lucky" id="sfz_lucky"></div>
+                <p class="sfz_advice" id="sfz_advice"></p>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/sfz_fortune.js"></script>
+</body>
+</html>

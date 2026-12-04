@@ -1,0 +1,114 @@
+/*
+ * 姓名：孙芳卓 | 学号：24002120318
+ * 时间：2026-11-20 | 大模型：GLM-5.3-Flash
+ * 科技新闻列表页样式（复用 sfz_style.css 的主题变量）
+ */
+
+.sfz_news_hero {
+  padding: 32px;
+}
+
+.sfz_news_title {
+  font-size: 30px;
+}
+
+/* 接口链接条 */
+.sfz_api_bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(110, 168, 255, 0.1);
+  border: 1px solid rgba(110, 168, 255, 0.3);
+}
+
+.sfz_api_label {
+  font-size: 14px;
+  color: var(--sfz_text_dim);
+}
+
+.sfz_api_link {
+  font-size: 14px;
+  color: var(--sfz_accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(110, 168, 255, 0.6);
+}
+
+.sfz_api_link:hover {
+  color: #a8c8ff;
+}
+
+/* 加载状态提示 */
+.sfz_news_status {
+  font-size: 14px;
+  color: var(--sfz_text_dim);
+  margin-bottom: 16px;
+}
+
+.sfz_news_status_error {
+  color: #ff9d9d;
+}
+
+/* 新闻列表 */
+.sfz_news_list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sfz_news_item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--sfz_card_border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.sfz_news_item:hover {
+  transform: translateY(-3px);
+  border-color: var(--sfz_accent);
+}
+
+.sfz_news_item_title {
+  font-size: 17px;
+  font-weight: bold;
+  color: var(--sfz_text);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.sfz_news_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.sfz_news_tag {
+  font-size: 12px;
+  color: var(--sfz_accent2);
+  background: rgba(180, 140, 255, 0.12);
+  border: 1px solid rgba(180, 140, 255, 0.35);
+  border-radius: 999px;
+  padding: 2px 12px;
+}
+
+.sfz_news_source {
+  font-size: 12px;
+  color: var(--sfz_text_dim);
+}
+
+.sfz_news_time {
+  font-size: 12px;
+  color: var(--sfz_text_dim);
+}
+
+.sfz_news_summary {
+  font-size: 14px;
+  color: var(--sfz_text_dim);
+  line-height: 1.7;
+}

@@ -1,0 +1,161 @@
+/*
+ * 姓名：孙芳卓 | 学号：24002120318
+ * 时间：2026-11-25 | 大模型：GLM-5.3-Flash
+ * 在线客服页样式（复用 sfz_style.css 与 sfz_chat.css 的消息样式）
+ */
+
+.sfz_service_hero {
+  padding: 28px 32px 24px;
+}
+
+.sfz_service_title {
+  font-size: 28px;
+}
+
+.sfz_api_bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(110, 168, 255, 0.1);
+  border: 1px solid rgba(110, 168, 255, 0.3);
+  flex-wrap: wrap;
+}
+
+.sfz_api_label {
+  font-size: 14px;
+  color: var(--sfz_text_dim);
+}
+
+.sfz_api_link {
+  font-size: 14px;
+  color: var(--sfz_accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(110, 168, 255, 0.6);
+}
+
+.sfz_api_sep {
+  color: var(--sfz_text_dim);
+}
+
+.sfz_service_wrap {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+/* 客服对话窗口 */
+.sfz_service_box {
+  height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 6px 4px;
+  scroll-behavior: smooth;
+}
+
+/* 常见问题快捷按钮 */
+.sfz_service_faq {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 12px 0 4px;
+}
+
+.sfz_service_faq_label {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--sfz_text_dim);
+  line-height: 30px;
+}
+
+.sfz_service_faq_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sfz_service_faq_status {
+  font-size: 13px;
+  color: var(--sfz_text_dim);
+  line-height: 30px;
+}
+
+.sfz_service_faq_btn {
+  border: 1px solid rgba(110, 168, 255, 0.35);
+  background: rgba(110, 168, 255, 0.08);
+  color: var(--sfz_text);
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sfz_service_faq_btn:hover {
+  background: rgba(110, 168, 255, 0.2);
+  border-color: var(--sfz_accent);
+}
+
+.sfz_service_faq_btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 输入区 */
+.sfz_service_input_bar {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--sfz_card_border);
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.sfz_service_input {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--sfz_text);
+  font-size: 14px;
+  line-height: 1.6;
+  font-family: inherit;
+  max-height: 120px;
+}
+
+.sfz_service_input::placeholder {
+  color: rgba(230, 234, 254, 0.35);
+}
+
+.sfz_service_send {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 22px;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2f9e6e, #4a7bd0);
+}
+
+.sfz_service_send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sfz_service_send:not(:disabled):hover {
+  filter: brightness(1.15);
+}
+
+.sfz_service_notice {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--sfz_text_dim);
+  text-align: center;
+}

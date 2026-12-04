@@ -1,0 +1,407 @@
+/**
+ * 姓名：孙芳卓 | 学号：24002120318
+ * 时间：2026-12-04 | 大模型：GLM-5.3-Flash
+ *
+ * 每日开运测算页样式（仿"测测"App：神秘星空 + 塔罗卡片质感）
+ */
+
+body {
+    background: radial-gradient(1200px 600px at 80% -10%, #3d2a6d 0%, transparent 60%),
+                radial-gradient(900px 500px at -10% 100%, #4a1f5e 0%, transparent 55%),
+                linear-gradient(160deg, #17112e 0%, #241743 55%, #1a1038 100%);
+    min-height: 100vh;
+}
+
+/* 漂浮星星背景 */
+.sfz_stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sfz_stars span {
+    position: absolute;
+    color: #fff;
+    opacity: .7;
+    animation: sfz_twinkle 3s ease-in-out infinite;
+}
+
+@keyframes sfz_twinkle {
+    0%, 100% { opacity: .15; transform: scale(.8); }
+    50% { opacity: .85; transform: scale(1.15); }
+}
+
+.sfz_fortune_wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 30px 16px 60px;
+}
+
+.sfz_fortune_head {
+    text-align: center;
+    padding: 18px 0 6px;
+}
+
+.sfz_moon {
+    font-size: 52px;
+    filter: drop-shadow(0 0 18px rgba(232, 176, 79, .55));
+    animation: sfz_float 4s ease-in-out infinite;
+}
+
+@keyframes sfz_float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.sfz_fortune_title {
+    margin: 10px 0 6px;
+    font-size: 30px;
+    letter-spacing: 6px;
+    color: #f3ecff;
+    font-weight: 800;
+}
+
+.sfz_fortune_sub {
+    font-size: 13px;
+    color: #b9a8e0;
+    letter-spacing: 2px;
+}
+
+/* 输入卡 */
+.sfz_input_card {
+    margin-top: 22px;
+    padding: 22px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(185, 168, 224, .28);
+    backdrop-filter: blur(10px);
+}
+
+.sfz_optional_row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.sfz_field_label {
+    display: block;
+    font-size: 12px;
+    color: #b9a8e0;
+    margin-bottom: 6px;
+}
+
+.sfz_input_card input,
+.sfz_input_card select,
+.sfz_input_card textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(185, 168, 224, .3);
+    background: rgba(255, 255, 255, .08);
+    color: #f3ecff;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.sfz_input_card input:focus,
+.sfz_input_card select:focus,
+.sfz_input_card textarea:focus {
+    border-color: #e8b04f;
+}
+
+.sfz_input_card select option {
+    color: #333;
+}
+
+.sfz_input_card textarea {
+    resize: vertical;
+    min-height: 78px;
+}
+
+.sfz_chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 16px;
+}
+
+.sfz_chip {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(232, 176, 79, .45);
+    background: rgba(232, 176, 79, .12);
+    color: #f3d78f;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.sfz_chip:hover {
+    background: rgba(232, 176, 79, .28);
+    transform: translateY(-2px);
+}
+
+.sfz_ask_btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #2a1c50;
+    background: linear-gradient(135deg, #f0c76a, #e8b04f 60%, #d99b3f);
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.sfz_ask_btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(232, 176, 79, .35);
+}
+
+.sfz_ask_btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.sfz_status {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #b9a8e0;
+    text-align: center;
+    min-height: 18px;
+}
+
+.sfz_status.sfz_err {
+    color: #ff9d9d;
+}
+
+/* 结果区 */
+.sfz_result {
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(185, 168, 224, .28);
+    backdrop-filter: blur(10px);
+    animation: sfz_reveal .5s ease both;
+}
+
+@keyframes sfz_reveal {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sfz_greeting {
+    font-size: 15px;
+    color: #f3d78f;
+    text-align: center;
+    font-style: italic;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed rgba(185, 168, 224, .3);
+}
+
+.sfz_result_block {
+    margin-top: 18px;
+}
+
+.sfz_block_title {
+    font-size: 15px;
+    color: #cbb8f0;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+/* 色卡 */
+.sfz_swatches {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.sfz_swatch {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .14);
+}
+
+.sfz_swatch_color {
+    height: 64px;
+}
+
+.sfz_swatch_info {
+    padding: 9px 10px;
+    background: rgba(0, 0, 0, .25);
+}
+
+.sfz_swatch_name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f3ecff;
+}
+
+.sfz_swatch_reason {
+    font-size: 11px;
+    color: #b9a8e0;
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+/* 慎用色 */
+.sfz_avoid_item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255, 120, 120, .1);
+    border: 1px solid rgba(255, 120, 120, .28);
+}
+
+.sfz_avoid_dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, .5);
+}
+
+.sfz_avoid_name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffb3b3;
+}
+
+.sfz_avoid_reason {
+    font-size: 12px;
+    color: #d8b6b6;
+    margin-top: 2px;
+}
+
+/* 材质 */
+.sfz_materials {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.sfz_material {
+    padding: 12px;
+    border-radius: 14px;
+    text-align: center;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(232, 176, 79, .3);
+}
+
+.sfz_material_name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #f3d78f;
+}
+
+.sfz_material_desc {
+    font-size: 11px;
+    color: #b9a8e0;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.sfz_avoid_material {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #d8b6b6;
+}
+
+/* 指数条 */
+.sfz_score_row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.sfz_score_label {
+    width: 68px;
+    font-size: 13px;
+    color: #cbb8f0;
+    flex-shrink: 0;
+}
+
+.sfz_score_track {
+    flex: 1;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    overflow: hidden;
+}
+
+.sfz_score_fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #9d7bea, #e8b04f);
+    width: 0;
+    transition: width .9s cubic-bezier(.22, .8, .36, 1);
+}
+
+.sfz_score_value {
+    width: 34px;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f3ecff;
+}
+
+/* 幸运数字与建议 */
+.sfz_footer_row {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(185, 168, 224, .3);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.sfz_lucky {
+    width: 74px;
+    height: 74px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 176, 79, .35), rgba(232, 176, 79, .1));
+    border: 1px solid rgba(232, 176, 79, .5);
+}
+
+.sfz_lucky_num {
+    font-size: 28px;
+    font-weight: 800;
+    color: #f3d78f;
+}
+
+.sfz_lucky_label {
+    font-size: 10px;
+    color: #b9a8e0;
+}
+
+.sfz_advice {
+    font-size: 14px;
+    color: #e6ddff;
+    line-height: 1.7;
+}
+
+/* 移动端 */
+@media (max-width: 560px) {
+    .sfz_swatches, .sfz_materials { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .sfz_swatch_color { height: 46px; }
+    .sfz_fortune_title { font-size: 24px; letter-spacing: 4px; }
+    .sfz_footer_row { flex-direction: column; text-align: center; }
+}

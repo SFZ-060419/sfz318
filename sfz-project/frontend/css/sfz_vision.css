@@ -1,0 +1,40 @@
+/*
+ * 姓名：孙芳卓 | 学号：24002120318
+ * 时间：2026-11-25 | 大模型：GLM-5.3-Flash
+ * 图像识别页样式
+ */
+
+.sfz_vision_preview_wrap {
+  display: none;
+  margin: 14px 0;
+  text-align: center;
+}
+
+.sfz_vision_preview {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 12px;
+  border: 1px solid var(--sfz_card_border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.sfz_vision_result {
+  margin-top: 6px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(110, 168, 255, 0.06);
+  border: 1px solid var(--sfz_card_border);
+}
+
+.sfz_vision_result_title {
+  font-size: 14px;
+  color: var(--sfz_accent);
+  margin-bottom: 8px;
+}
+
+.sfz_vision_result_text {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--sfz_text);
+  white-space: pre-wrap;
+}

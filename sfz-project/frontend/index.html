@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙芳卓 | 学号：24002120318
+  时间：2026-11-20 | 大模型：GLM-5.3-Flash
+  项目首页：个人信息 + 页面导航入口，canvas 背景动画
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>孙芳卓的课程作业项目 | 首页</title>
+  <link rel="stylesheet" href="css/sfz_style.css">
+</head>
+<body>
+  <!-- canvas 背景动画 -->
+  <canvas id="sfz_canvas_bg"></canvas>
+
+  <main class="sfz_main">
+    <!-- 个人信息卡片 -->
+    <header class="sfz_hero">
+      <h1 class="sfz_title">在线书店管理系统</h1>
+      <p class="sfz_subtitle">Web 课程作业 · 项目类别：自选</p>
+      <div class="sfz_info">
+        <span class="sfz_info_item">姓名：孙芳卓</span>
+        <span class="sfz_info_item">学号：24002120318</span>
+      </div>
+    </header>
+
+    <!-- 页面导航 -->
+    <nav class="sfz_nav">
+      <h2 class="sfz_nav_title">页面导航</h2>
+      <ul class="sfz_nav_list">
+        <li class="sfz_nav_item">
+          <a class="sfz_nav_link" href="index.html">
+            <span class="sfz_nav_name">首页</span>
+            <span class="sfz_nav_desc">项目信息与导航入口</span>
+          </a>
+        </li>
+        <li class="sfz_nav_item">
+          <a class="sfz_nav_link" href="database.html">
+            <span class="sfz_nav_name">数据库连接</span>
+            <span class="sfz_nav_desc">输入用户名密码连接 MySQL</span>
+          </a>
+        </li>
+        <li class="sfz_nav_item">
+          <a class="sfz_nav_link" href="news.html">
+            <span class="sfz_nav_name">科技新闻列表</span>
+            <span class="sfz_nav_desc">来自数据库的科技新闻资讯</span>
+          </a>
+        </li>
+        <li class="sfz_nav_item">
+          <a class="sfz_nav_link" href="books.html">
+            <span class="sfz_nav_name">图书图文列表</span>
+            <span class="sfz_nav_desc">来自数据库的图书封面与简介</span>
+          </a>
+        </li>
+        <li class="sfz_nav_item">
+          <a class="sfz_nav_link" href="chat.html">
+            <span class="sfz_nav_name">中华美食街在线客服</span>
+            <span class="sfz_nav_desc">AI 聊天改造：只答营业时间、招牌菜、配送范围，支持双平台切换</span>
+          </a>
+        </li>
+        <li class="sfz_nav_item">
+          <a class="sfz_nav_link" href="service.html">
+            <span class="sfz_nav_name">在线客服</span>
+            <span class="sfz_nav_desc">芳卓书屋智能客服，常见问题即问即答</span>
+          </a>
+        </li>
+        <li class="sfz_nav_item">
+          <a class="sfz_nav_link" href="kb.html">
+            <span class="sfz_nav_name">知识库问答（RAG）</span>
+            <span class="sfz_nav_desc">上传文档构建专属知识库，AI 检索问答</span>
+          </a>
+        </li>
+        <li class="sfz_nav_item">
+          <a class="sfz_nav_link" href="vision.html">
+            <span class="sfz_nav_name">图像识别</span>
+            <span class="sfz_nav_desc">上传图片，AI 视觉模型自动生成描述</span>
+          </a>
+        </li>
+        <li class="sfz_nav_item">
+          <a class="sfz_nav_link" href="asr.html">
+            <span class="sfz_nav_name">语音识别</span>
+            <span class="sfz_nav_desc">录音或上传音频，ASR 转成文字</span>
+          </a>
+        </li>
+        <li class="sfz_nav_item">
+          <a class="sfz_nav_link" href="fortune.html">
+            <span class="sfz_nav_name">每日开运测算</span>
+            <span class="sfz_nav_desc">仿测测App：问 AI 今天适合什么颜色衣服与配饰材质</span>
+          </a>
+        </li>
+        <li class="sfz_nav_item">
+          <a class="sfz_nav_link" href="guide.html">
+            <span class="sfz_nav_name">AI 测运势 · 接入实录</span>
+            <span class="sfz_nav_desc">从领 Key 到六个 AI 页面跑通：三件套配置与踩坑速查</span>
+          </a>
+        </li>
+        <!-- 新建页面后在此追加超链接入口（文件名包含 detail 的页面除外） -->
+      </ul>
+    </nav>
+
+    <footer class="sfz_footer">© 2026 孙芳卓 · 24002120318</footer>
+  </main>
+
+  <script src="js/sfz_main.js"></script>
+</body>
+</html>

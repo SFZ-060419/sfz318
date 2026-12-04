@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙芳卓 | 学号：24002120318
+  时间：2026-11-25 | 大模型：GLM-5.3-Flash
+  知识库页（RAG）：文件上传/管理 + 基于知识库的问答
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库问答 | 孙芳卓的课程作业项目</title>
+  <link rel="stylesheet" href="css/sfz_style.css">
+  <link rel="stylesheet" href="css/sfz_chat.css">
+  <link rel="stylesheet" href="css/sfz_kb.css">
+</head>
+<body>
+  <main class="sfz_main">
+    <header class="sfz_hero sfz_kb_hero">
+      <a class="sfz_home_link" href="index.html">← 返回首页</a>
+      <h1 class="sfz_title sfz_kb_title">知识库问答（RAG）</h1>
+      <p class="sfz_subtitle">上传本地文档构建专属知识库，AI 基于文档内容回答问题</p>
+      <!-- 后端接口链接 -->
+      <div class="sfz_api_bar">
+        <span class="sfz_api_label">数据接口：</span>
+        <a class="sfz_api_link" href="/api/kb/files" target="_blank">GET /api/kb/files</a>
+        <span class="sfz_api_sep">/</span>
+        <span class="sfz_api_label">POST /api/kb/upload</span>
+        <span class="sfz_api_sep">/</span>
+        <span class="sfz_api_label">POST /api/kb/ask</span>
+      </div>
+      <p class="sfz_kb_tip">支持 doc / docx / ppt / pptx / pdf / txt / md，单文件不超过 10MB；控制台输出每次发送与接收的大模型数据</p>
+    </header>
+
+    <!-- 知识库文件管理 -->
+    <section class="sfz_nav sfz_kb_section">
+      <h2 class="sfz_kb_section_title">知识库文件管理</h2>
+      <div class="sfz_kb_upload_bar">
+        <input type="file" id="sfz_kb_file_input" class="sfz_kb_file_input" accept=".doc,.docx,.ppt,.pptx,.pdf,.txt,.md">
+        <button id="sfz_kb_upload_btn" class="sfz_kb_upload_btn" type="button">上传并解析</button>
+        <span id="sfz_kb_upload_status" class="sfz_kb_upload_status"></span>
+      </div>
+      <div id="sfz_kb_files_status" class="sfz_kb_files_status">正在加载文件列表...</div>
+      <table class="sfz_kb_table">
+        <thead>
+          <tr>
+            <th>ID</th><th>文件名</th><th>类型</th><th>大小</th><th>片段数</th><th>上传时间</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="sfz_kb_files_body"></tbody>
+      </table>
+    </section>
+
+    <!-- 知识库问答 -->
+    <section class="sfz_nav sfz_kb_section">
+      <h2 class="sfz_kb_section_title">知识库问答</h2>
+      <div id="sfz_kb_chat_box" class="sfz_chat_box sfz_kb_chat_box">
+        <div class="sfz_msg sfz_msg_ai">
+          <div class="sfz_msg_avatar">知</div>
+          <div class="sfz_msg_bubble">你好！请先上传知识库文件，然后就可以基于文档内容向我提问了，例如上传"芳卓书屋知识库.docx"后问"会员等级怎么升级？"。</div>
+        </div>
+      </div>
+      <div class="sfz_chat_input_bar">
+        <textarea id="sfz_kb_input" class="sfz_chat_input" rows="1"
+          placeholder="基于知识库提问，回车发送（Shift+回车换行）..."></textarea>
+        <button id="sfz_kb_send" class="sfz_chat_send" type="button">提问</button>
+      </div>
+    </section>
+
+    <footer class="sfz_footer">© 2026 孙芳卓 · 24002120318</footer>
+  </main>
+
+  <script src="js/sfz_kb.js"></script>
+</body>
+</html>
