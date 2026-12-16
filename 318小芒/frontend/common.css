@@ -1,0 +1,306 @@
+/* ============================================
+ * 小芒App仿制项目 - 公共样式表
+ * 姓名：孙芳卓 | 学号：24002120318 | 时间：2026-12-11 | 大模型：GLM-5.3-Flash
+ * 布局前缀: sfz_
+ * ============================================ */
+
+/* ---------- Reset ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  background: #f5f5f7;
+  color: #333;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 70px;
+}
+a { text-decoration: none; color: inherit; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+button { border: none; background: none; cursor: pointer; font-family: inherit; }
+input { border: none; outline: none; font-family: inherit; }
+
+/* ---------- 图标字体 (本地SVG实现, class名与小芒iconfont一致) ---------- */
+.sfz_icon {
+  display: inline-block;
+  width: 24px; height: 24px;
+  vertical-align: middle;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* 购物车空 */
+.icon-gouwuchekong {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='21' r='1'/%3E%3Ccircle cx='20' cy='21' r='1'/%3E%3Cpath d='M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6'/%3E%3C/svg%3E");
+}
+/* 社区-激活 */
+.icon-shequ-jihuo {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 14s1.5 2 4 2 4-2 4-2'/%3E%3Cline x1='9' y1='9' x2='9.01' y2='9'/%3E%3Cline x1='15' y1='9' x2='15.01' y2='9'/%3E%3C/svg%3E");
+}
+/* 我的 */
+.icon-wode {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
+}
+/* 商城 */
+.icon-shangcheng {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E");
+}
+/* 消息管理 */
+.icon-a-xiaoxiaoxiguanli {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z'/%3E%3C/svg%3E");
+}
+/* 来玩(刷新/循环箭头) */
+.icon-laiwan {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='23 4 23 10 17 10'/%3E%3Cpath d='M20.49 15a9 9 0 1 1-2.12-9.36L23 10'/%3E%3C/svg%3E");
+}
+/* 搜索 */
+.icon-sousuo {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+}
+/* 返回 */
+.icon-fanhui {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 18 9 12 15 6'/%3E%3C/svg%3E");
+}
+/* 关闭 */
+.icon-guanbi {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
+}
+/* 设置 */
+.icon-shezhi {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'/%3E%3C/svg%3E");
+}
+/* 心形收藏 */
+.icon-xing {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E");
+}
+/* 购物车 */
+.icon-gouwuche {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='21' r='1'/%3E%3Ccircle cx='20' cy='21' r='1'/%3E%3Cpath d='M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6'/%3E%3C/svg%3E");
+}
+
+/* ---------- 底部Tab栏 ---------- */
+.sfz_tabbar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: #fff;
+  display: flex; justify-content: space-around; align-items: center;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid #eee;
+  z-index: 999;
+}
+.sfz_tabbar_item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 11px; color: #999; cursor: pointer; position: relative;
+  flex: 1;
+}
+.sfz_tabbar_item .sfz_icon { width: 26px; height: 26px; }
+.sfz_tabbar_item.active { color: #111; font-weight: 600; }
+.sfz_tabbar_item.active .sfz_icon { filter: invert(0.1); }
+.sfz_tabbar_badge {
+  position: absolute; top: -4px; right: 18%;
+  background: #ff4d4f; color: #fff; font-size: 10px;
+  min-width: 16px; height: 16px; line-height: 16px; text-align: center;
+  border-radius: 8px; padding: 0 4px;
+}
+
+/* ---------- 通用组件 ---------- */
+.sfz_card {
+  background: #fff; border-radius: 12px; padding: 12px; margin: 10px 12px;
+}
+.sfz_price { color: #ff4d4f; font-weight: 700; }
+.sfz_btn_primary {
+  background: #ffd60a; color: #111; border-radius: 20px;
+  padding: 10px 24px; font-weight: 600; font-size: 14px;
+  display: inline-block; text-align: center;
+}
+.sfz_tag {
+  display: inline-block; font-size: 10px; padding: 2px 6px;
+  border-radius: 4px; margin-right: 4px;
+}
+.sfz_tag_red { background: #fff1f0; color: #ff4d4f; border: 1px solid #ffccc7; }
+.sfz_tag_yellow { background: #fffbe6; color: #d48806; }
+
+/* ---------- 顶部导航 ---------- */
+.sfz_navbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; background: #fff; position: sticky; top: 0; z-index: 100;
+}
+.sfz_navbar_title { font-size: 18px; font-weight: 700; }
+
+/* ---------- 搜索栏 ---------- */
+.sfz_searchbar {
+  display: flex; align-items: center; gap: 8px;
+  background: #f2f3f5; border-radius: 20px; padding: 8px 14px;
+  margin: 10px 12px;
+}
+.sfz_searchbar input { flex: 1; background: transparent; font-size: 13px; }
+.sfz_searchbar .sfz_btn_search { color: #666; font-size: 13px; }
+
+/* ---------- 横向滚动分类 ---------- */
+.sfz_cats {
+  display: flex; gap: 20px; overflow-x: auto; padding: 8px 16px;
+  background: #fff; scrollbar-width: none;
+}
+.sfz_cats::-webkit-scrollbar { display: none; }
+.sfz_cat_item { font-size: 15px; color: #666; white-space: nowrap; padding-bottom: 4px; cursor: pointer; }
+.sfz_cat_item.active { color: #111; font-weight: 700; border-bottom: 2px solid #111; }
+
+/* ---------- Banner轮播 ---------- */
+/* ---------- Banner轮播 ---------- */
+.sfz_banner {
+  margin: 10px 12px; 
+  border-radius: 12px; 
+  overflow: hidden;
+  position: relative; 
+  height: 180px; 
+  background: #000;
+}
+.sfz_banner_track { 
+  display: flex; 
+  transition: transform 0.4s ease; 
+  height: 100%; 
+}
+.sfz_banner_slide {
+  min-width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  color: #fff;
+  background-size: cover ;
+  background-position: center 30% ;
+  background-repeat: no-repeat ;
+}
+.sfz_banner_dots {
+  position: absolute; 
+  bottom: 8px; 
+  left: 50%; 
+  transform: translateX(-50%);
+  display: flex; 
+  gap: 4px;
+}
+.sfz_banner_dot { 
+  width: 6px; 
+  height: 6px; 
+  border-radius: 3px; 
+  background: rgba(255,255,255,0.4);
+}
+.sfz_banner_dot.active { 
+  background: #fff; 
+  width: 14px; 
+}
+
+
+/* ---------- 功能宫格 ---------- */
+.sfz_grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+  padding: 12px; background: #fff; margin: 0 12px 10px; border-radius: 12px;
+}
+.sfz_grid_item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.sfz_grid_icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.sfz_grid_label { font-size: 11px; color: #333; }
+
+/* ---------- 商品卡片 ---------- */
+.sfz_product_row { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f5f5f5; }
+.sfz_product_img {
+  width: 80px; height: 80px; border-radius: 8px; flex-shrink: 0;
+  background: #e8e8e8; display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+.sfz_product_info { flex: 1; min-width: 0; }
+.sfz_product_name { font-size: 13px; line-height: 1.4; margin-bottom: 6px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sfz_product_price { font-size: 16px; color: #ff4d4f; font-weight: 700; }
+
+/* ---------- 数量选择器 ---------- */
+.sfz_stepper { display: flex; align-items: center; gap: 0; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; }
+.sfz_stepper button { width: 26px; height: 26px; font-size: 16px; color: #666; }
+.sfz_stepper input { width: 32px; height: 26px; text-align: center; border-left: 1px solid #ddd; border-right: 1px solid #ddd; font-size: 13px; }
+
+/* ---------- 复选框 ---------- */
+.sfz_checkbox {
+  width: 20px; height: 20px; border-radius: 50%; border: 2px solid #ddd;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0; transition: all 0.2s;
+}
+.sfz_checkbox.checked { background: #ffd60a; border-color: #ffd60a; }
+.sfz_checkbox.checked::after { content: '✓'; font-size: 13px; color: #111; font-weight: bold; }
+
+/* ---------- 空状态 ---------- */
+.sfz_empty { text-align: center; padding: 60px 20px; color: #999; }
+.sfz_empty_icon { font-size: 60px; margin-bottom: 16px; }
+
+/* ---------- 消息列表 ---------- */
+.sfz_msg_item { display: flex; gap: 12px; padding: 14px 12px; border-bottom: 1px solid #f5f5f5; align-items: flex-start; }
+.sfz_msg_avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.sfz_msg_body { flex: 1; min-width: 0; }
+.sfz_msg_title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.sfz_msg_desc { font-size: 13px; color: #999; }
+.sfz_msg_time { font-size: 11px; color: #bbb; }
+
+/* ---------- 个人中心 ---------- */
+.sfz_profile_header {
+  background: linear-gradient(180deg, #fff8e1, #f5f5f7);
+  padding: 20px 16px;
+}
+.sfz_user_row { display: flex; align-items: center; gap: 14px; }
+.sfz_avatar {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, #ffb347, #ffcc33);
+  display: flex; align-items: center; justify-content: center; font-size: 28px;
+}
+.sfz_username { font-size: 20px; font-weight: 700; }
+.sfz_user_meta { font-size: 12px; color: #999; margin-top: 4px; }
+
+/* ---------- Tab切换(宝贝/动态/赞过) ---------- */
+.sfz_subtabs { display: flex; gap: 24px; padding: 12px 16px; background: #fff; }
+.sfz_subtab { font-size: 15px; color: #666; cursor: pointer; padding-bottom: 4px; }
+.sfz_subtab.active { color: #111; font-weight: 700; border-bottom: 2px solid #ffd60a; }
+
+/* ---------- 后台管理表格 ---------- */
+.sfz_admin_table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sfz_admin_table th, .sfz_admin_table td { padding: 10px 8px; border-bottom: 1px solid #eee; text-align: left; }
+.sfz_admin_table th { background: #fafafa; font-weight: 600; }
+
+/* ---------- Toast提示 ---------- */
+.sfz_toast {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.75); color: #fff; padding: 12px 24px;
+  border-radius: 8px; font-size: 14px; z-index: 9999;
+  opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+.sfz_toast.show { opacity: 1; }
+
+/* ---------- 商品详情 ---------- */
+.sfz_detail_img {
+  width: 100%; height: 300px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 40px;
+}
+.sfz_detail_price_bar {
+  display: flex; align-items: baseline; gap: 8px; padding: 16px;
+}
+.sfz_detail_price_now { font-size: 28px; color: #ff4d4f; font-weight: 700; }
+.sfz_detail_price_old { font-size: 14px; color: #bbb; text-decoration: line-through; }
+
+/* ---------- 底部购买栏 ---------- */
+.sfz_buy_bar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px; background: #fff;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid #eee; z-index: 999;
+}
+.sfz_buy_bar .sfz_btn_primary { flex: 1; padding: 12px; font-size: 15px; }
