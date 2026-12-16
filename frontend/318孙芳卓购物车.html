@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- 姓名：孙芳卓 | 学号：24002120318 | 时间：2026-12-11 | 大模型：GLM-5.3-Flash | 页面：购物车(一级) -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>318孙芳卓购物车</title>
+<link rel="stylesheet" href="css/common.css">
+<!-- iconfont图标库(Font class方式) -->
+<link rel="stylesheet" href="font_vwh32m1xcu/iconfont.css">
+</head>
+<body style="padding-bottom:140px">
+
+<!-- 顶部标题 -->
+<div class="sfz_navbar sfz_nav_bar">
+  <span style="font-size:20px;font-weight:700">购物车 (<span id="cartCount">40</span>)</span>
+  <span style="font-size:14px;color:#999;cursor:pointer" onclick="sfz_toast('编辑模式')">编辑</span>
+</div>
+
+<!-- 促销Banner -->
+<div style="margin:0 12px 10px;border-radius:10px;background:linear-gradient(135deg,#2c3e50,#4a6278);color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center">
+  <div>
+    <div style="font-weight:700;font-size:15px">鹭卓官周小铺·北京站</div>
+    <div style="font-size:12px;opacity:0.8;margin-top:4px">2026「READY TO THE TOP II」</div>
+  </div>
+  <span style="background:#fff;color:#111;font-size:12px;padding:4px 10px;border-radius:12px;cursor:pointer" onclick="location.href='318孙芳卓商品详情.html'">即刻选购></span>
+</div>
+
+<!-- 状态切换 -->
+<div style="display:flex;gap:10px;padding:0 12px 10px" class="sfz_cart_tabs">
+  <span class="sfz_tag sfz_tag_yellow" style="font-size:13px;padding:6px 16px;cursor:pointer" onclick="sfz_cartFilter(this,'all')">全部</span>
+  <span class="sfz_tag" style="font-size:13px;padding:6px 16px;cursor:pointer;background:#f5f5f5;color:#666" onclick="sfz_cartFilter(this,'down')">降价(11)</span>
+</div>
+
+<!-- 商品列表 -->
+<div class="sfz_card sfz_cart_list" style="margin-top:0">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+    <span style="font-size:15px;font-weight:600">🏪 小芒自营店</span>
+    <span style="color:#999">></span>
+  </div>
+  <div id="cartItems"></div>
+</div>
+
+<!-- 底部结算栏(在Tab栏上方) -->
+<div class="sfz_buy_bar sfz_footer_checkout" style="bottom:70px">
+  <span class="sfz_checkbox" id="selectAll" onclick="sfz_selectAll(this)"></span>
+  <span style="font-size:13px">全选</span>
+  <div style="flex:1;text-align:right">
+    <span style="font-size:13px;color:#666">合计:</span>
+    <span class="sfz_price" style="font-size:20px">¥<span id="totalPrice">0</span></span>
+  </div>
+  <button class="sfz_btn_primary" onclick="sfz_checkout()">结算(0)</button>
+</div>
+
+<!-- 底部Tab栏 -->
+<div class="sfz_tabbar sfz_footer_tabbar">
+  <a class="sfz_tabbar_item" href="318孙芳卓来玩.html"><span class="iconfont icon-shequ-jihuo"></span>来玩</a>
+  <a class="sfz_tabbar_item" href="318孙芳卓商城首页.html"><span class="iconfont icon-shangcheng"></span>商城</a>
+  <a class="sfz_tabbar_item" href="318孙芳卓消息.html"><span class="iconfont sfz_msg_icon icon-a-xiaoxixiaoxiguanli"></span>消息<span class="sfz_tabbar_badge">11</span></a>
+  <a class="sfz_tabbar_item active" href="318孙芳卓购物车.html"><span class="iconfont icon-gouwuchekong"></span>购物车<span class="sfz_tabbar_badge">40</span></a>
+  <a class="sfz_tabbar_item" href="318孙芳卓我的.html"><span class="iconfont icon-wode"></span>我的</a>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+  // 购物车数据来自接口6(异步)
+  let cart = [];
+  sfz_API.getCart().then(res => {
+    if (res.code === 0) { cart = res.data; renderCart(); updateTotal(); }
+  });
+  function renderCart(){
+    document.getElementById('cartItems').innerHTML = cart.map((item,i) =>
+      `<div class="sfz_product_row" data-i="${i}">
+         <span class="sfz_checkbox ${item.checked?'checked':''}" onclick="toggleItem(${i})"></span>
+         <div class="sfz_product_img" style="padding:0;overflow:hidden" onclick="location.href='318孙芳卓商品详情.html'"><img src="images/product${item.id}.jpg" style="width:100%;height:100%;object-fit:cover" alt=""></div>
+         <div class="sfz_product_info">
+           <div class="sfz_product_name">${item.name}</div>
+           ${item.spec?`<div style="font-size:11px;color:#999;margin-bottom:4px">${item.spec}</div>`:''}
+           <span class="sfz_tag sfz_tag_red">促销直降</span>
+           <div style="font-size:12px;color:#999;margin:4px 0">${item.discount}</div>
+           <div style="display:flex;justify-content:space-between;align-items:center">
+             <span class="sfz_product_price">¥${item.price}</span>
+             <div class="sfz_stepper">
+               <button onclick="changeQty(${i},-1)">−</button>
+               <input type="text" value="${item.qty}" readonly>
+               <button onclick="changeQty(${i},1)">+</button>
+             </div>
+           </div>
+         </div>
+       </div>`
+    ).join('');
+  }
+  function toggleItem(i){ cart[i].checked=!cart[i].checked; renderCart(); updateTotal(); }
+  function changeQty(i,d){ cart[i].qty=Math.max(1,cart[i].qty+d); renderCart(); updateTotal(); }
+  function updateTotal(){
+    let sum=0, count=0;
+    cart.forEach((it,i)=>{ if(it.checked){ sum+=it.price*it.qty; count+=it.qty; }});
+    document.getElementById('totalPrice').textContent = sum;
+    document.querySelector('.sfz_footer_checkout button').textContent = `结算(${count})`;
+  }
+  window.sfz_updateCartTotal = updateTotal;
+  function sfz_selectAll(el){
+    const all = el.classList.toggle('checked');
+    cart.forEach(it=>it.checked=all);
+    renderCart(); updateTotal();
+  }
+  function sfz_cartFilter(el,type){
+    document.querySelectorAll('.sfz_cart_tabs .sfz_tag').forEach(t=>{t.style.background='#f5f5f5';t.style.color='#666';});
+    el.style.background='#fffbe6'; el.style.color='#d48806';
+    sfz_toast(type==='all'?'显示全部商品':'仅显示降价商品');
+  }
+  function sfz_checkout(){
+    const n = cart.filter(c=>c.checked).length;
+    if(n===0){ sfz_toast('请先选择商品'); return; }
+    sfz_toast('结算成功!共'+n+'件商品');
+  }
+</script>
+</body>
+</html>
