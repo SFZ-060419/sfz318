@@ -55,9 +55,9 @@ GET /api/orders （未带token）
 
 ## LLM 接口（第三方，前端直连）
 - `POST https://api.qnaigc.com/v1/chat/completions`（七牛云 OpenAI 兼容接口）
-- 模型：`qiniu/conatus-free`，Key 配置于 `frontend/js/sfz_ai_config.js`
+- 模型：`deepseek/deepseek-v4.1-flash-1214`（付费按Token计费，不限流），Key 配置于 `frontend/js/sfz_ai_config.js`
 - 用途：商城首页 AI 智能客服，商品列表注入 system prompt
-- 注意：免费模型有 QPS 限流(429 free_campaign_global_limit)，前端已做自动重试
+- 注意：曾用免费模型 qiniu/conatus-free，因 429 全局限流切换为付费模型；前端保留限流自动重试逻辑
 
 ## 变更记录
 - 2026-12-16：初版，共 7 类后端接口 + 1 个 LLM 第三方接口。

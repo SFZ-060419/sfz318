@@ -7,8 +7,8 @@
 var SFZ_AI_CONFIG = {
   // 七牛AI推理 OpenAI兼容接口
   url: 'https://api.qnaigc.com/v1/chat/completions',
-  // 免费模型(实名认证用户每日免费额度), 也可换成 qwen/qwen4-max 等
-  model: 'qiniu/conatus-free',
+  // 付费模型(按Token计费, 额度充足不限流); 备选: minimax/minimax-m4, qwen/qwen4-max
+  model: 'deepseek/deepseek-v4.1-flash-1214',
   // 在此填入你的七牛云 API Key
   apiKey: 'sk-6511724b28c073d44208f24730e9a2a2332b0b6d6e431e952edc06a423da46d4'
 };

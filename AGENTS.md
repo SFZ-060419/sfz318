@@ -38,4 +38,4 @@
 - 所有文件名/HTML结构命名加 sfz_ 前缀；iconfont 类名 icon-* 保持官方
 - 数据接口统一写在 frontend/js/common.js 的 sfz_API 对象（fetch 直连 /api）
 - 禁止使用 CDN 和外部框架，全部原生 HTML/CSS/JS
-- LLM 调用配置在 frontend/js/sfz_ai_config.js（七牛云 OpenAI 兼容接口，模型 qiniu/conatus-free）
+- LLM 调用配置在 frontend/js/sfz_ai_config.js（七牛云 OpenAI 兼容接口，模型 deepseek/deepseek-v4.1-flash-1214）
