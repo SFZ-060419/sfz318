@@ -38,3 +38,15 @@
 - 时间：2026-12-16 | 大模型名称：GLM-5.3-Flash
 - 提示词全文：你其实可以在根路径加index
 - 执行说明：新增 frontend/index.html 站点默认入口页（meta refresh + location.replace 双重跳转到商城首页），Express 静态托管自动返回，访问 http://localhost:8318/ 直接进入商城首页；server.js 的根路径重定向保留作为兜底。
+
+- 时间：2026-12-17 | 大模型名称：GLM-5.3-Flash
+- 提示词全文：咋回事（AI客服回复"服务开小差了"）
+- 执行说明：排查确认为七牛免费模型 429 全局限流（free_campaign_global_limit），网络与后端均正常；加强 sfz_ai_chat.js 限流重试策略为最多重试两次（3s/6s 退避），商城首页脚本版本参数更新强制刷新缓存。
+
+- 时间：2026-12-17 | 大模型名称：GLM-5.3-Flash
+- 提示词全文：那你别用免费的了呗，我不是给你key了吗
+- 执行说明：说明 Key 一直用于鉴权、限流源于免费模型；调用 /v1/models 排查 97 个模型并实测，确认付费模型 glm-5.4/deepseek-v4.1-flash/minimax-m4 均可调用（账户有余额）；小芒酱模型切换为 deepseek/deepseek-v4.1-flash-1214（按Token计费、不限流），配置缓存版本更新。
+
+- 时间：2026-12-17 | 大模型名称：GLM-5.3-Flash
+- 提示词全文：还是不行，你到底能不能整好
+- 执行说明：用浏览器自动化实测复现并定位根因——common.js 中 const 声明的 sfz_API 不挂载到 window 对象，sfz_ai_chat.js 以 window.sfz_API 判断导致商品注入被跳过、AI 永远"看不到商品清单"；修复为 typeof sfz_API 判断（v=20261217c），浏览器复测通过：小芒酱直接推荐《玉簟秋》角色吧唧盲盒 ¥19.9，全链路打通。

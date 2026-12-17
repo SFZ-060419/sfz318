@@ -10,17 +10,22 @@
   var sfz_input = null;
 
   /* ---------- 系统提示词: 异步拉取真实商品数据注入, 回答有依据 ---------- */
-  function sfz_buildSystemPrompt() {
+  function sfz_buildSystemPrompt(attempt) {
     var head = '你是小芒App官方智能客服"小芒酱"。小芒是明星周边/潮流商品商城, 语气亲切活泼。';
     var tail = '请用简短友好的中文回答顾客咨询(100字以内), 涉及商品推荐时优先从上述商品中推荐, ' +
-      '严禁编造不存在的商品和价格。';
-    if (!window.sfz_API) return Promise.resolve(head + tail);
+      '严禁编造不存在的商品和价格, 看不到商品清单时直接说明并让用户稍后再问。';
+    if (typeof sfz_API === 'undefined') return Promise.resolve(head + tail);
     return sfz_API.getProducts().then(function (res) {
-      var products = res.code === 0 ? res.data : [];
+      var products = (res && res.code === 0 && res.data) ? res.data : [];
+      if (!products.length && attempt !== 2) {
+        console.error('[sfz_ai] 商品清单为空(code=' + (res && res.code) + '), 1秒后重试拉取');
+        return new Promise(function (r) { setTimeout(r, 1000); })
+          .then(function () { return sfz_buildSystemPrompt(2); });
+      }
       var list = products.map(function (p) {
         return p.id + '.' + p.name + '(¥' + p.price + ',' + p.tag + ')';
       }).join('; ');
-      console.log('[sfz_ai] 已注入商品数据:', products.length, '条');
+      console.log('[sfz_ai] 已注入商品数据:', products.length, '条 =>', list.slice(0, 120));
       return head + '当前在售商品: ' + list + '。' + tail;
     }).catch(function () {
       return head + tail;
@@ -37,7 +42,7 @@
     return div;
   }
 
-  /* ---------- LLM调用(免费模型偶发429限流, 自动重试一次) ---------- */
+  /* ---------- LLM调用(免费模型偶发429限流, 自动重试两次: 3s/6s退避) ---------- */
   function sfz_callLLM(messages, retry) {
     return fetch(SFZ_AI_CONFIG.url, {
       method: 'POST',
@@ -54,8 +59,8 @@
       .then(function (res) { return res.json(); })
       .then(function (data) {
         if (data && data.error && data.error.code && String(data.error.code).indexOf('limit') !== -1 && retry > 0) {
-          console.error('[sfz_ai] 免费模型限流(429), 2.5秒后自动重试:', data.error.message);
-          return new Promise(function (r) { setTimeout(r, 2500); })
+          console.error('[sfz_ai] 免费模型限流(429), ' + (3 / retry + 1.5) + '秒后自动重试(剩' + retry + '次):', data.error.message);
+          return new Promise(function (r) { setTimeout(r, retry === 2 ? 3000 : 6000); })
             .then(function () { return sfz_callLLM(messages, retry - 1); });
         }
         return data;
@@ -78,7 +83,7 @@
 
     // 先异步构建系统提示词(注入商品数据), 再调用LLM
     sfz_buildSystemPrompt().then(function (sysPrompt) {
-      return sfz_callLLM([{ role: 'system', content: sysPrompt }].concat(sfz_history.slice(-10)), 1);
+      return sfz_callLLM([{ role: 'system', content: sysPrompt }].concat(sfz_history.slice(-10)), 2);
     })
       .then(function (data) {
         loadingEl.remove();

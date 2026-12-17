@@ -139,10 +139,15 @@
     }
     /* 短信验证码行 */
     .sms-row { display: none; margin-bottom: 14px; }
+    /* 演示提示: 直接显示短信验证码 */
+    .sms-hint {
+      font-size: 12px;
+      color: #ff8f1f;
+      margin-top: 8px;
+    }
     .sms-row input {
       width: 100%;
-      border: none;
-      outline: none;
+      border: none;      outline: none;
       background: rgba(255, 255, 255, .65);
       border-radius: 10px;
       padding: 12px 14px;
@@ -280,6 +285,8 @@
     <!-- 短信验证码行: 获取验证码成功后显示 -->
     <div class="sms-row" id="smsRow">
       <input type="tel" placeholder="短信验证码" maxlength="4" id="smsInput" autocomplete="off">
+      <!-- 演示环境: 短信验证码直接显示在此处(真实环境由短信下发) -->
+      <p class="sms-hint" id="smsHint"></p>
     </div>
 
     <!-- 操作/错误提示 -->
@@ -409,7 +416,9 @@
       // 校验通过: 模拟下发短信验证码
       sfz_smsCode = String(Math.floor(1000 + Math.random() * 9000));
       console.log('[sfz_login] 模拟下发短信验证码:', sfz_smsCode);
-      sfz_showTip('验证码已发送(演示环境直接显示): ' + sfz_smsCode);
+      // 演示环境: 验证码直接显示在页面提示区, 不自动消失
+      document.getElementById('smsHint').textContent = '演示环境短信验证码: ' + sfz_smsCode + ' (真实环境由短信下发)';
+      sfz_showTip('验证码已发送');
       document.getElementById('smsRow').style.display = 'block';
       sfz_btnLogin.style.display = 'block';
       sfz_smsInput.focus();
