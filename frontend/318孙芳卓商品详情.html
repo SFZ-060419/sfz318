@@ -96,6 +96,8 @@
     document.getElementById('pPrice').textContent = p.price;
     document.getElementById('pOldPrice').textContent = p.oldPrice;
     document.getElementById('mainImgTag').src = 'images/product' + p.id + '.jpg';
+    // 新增商品无专属图片时回退占位图
+    document.getElementById('mainImgTag').onerror = function(){ this.onerror=null; this.src='images/product1.jpg'; };
   }
 
   function pickSpec(el){

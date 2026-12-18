@@ -136,19 +136,19 @@
   });
   // 分类Tab切换
   sfz_initCats('.sfz_cat_item');
-  // 热销榜商品 (数据来自接口2, 图片: product1.jpg~product8.jpg)
+  // 商品列表 (数据来自接口2, 异步加载全部商品: 后台新增的商品实时出现在末尾; 图片缺失回退占位图)
   sfz_API.getProducts().then(res => {
     if (res.code !== 0) return;
-    const hot = res.data.slice(0,5);
-    document.getElementById('hotList').innerHTML = hot.map(p =>
-      `<div style="min-width:110px;cursor:pointer" onclick="location.href='318孙芳卓商品详情.html'">
+    document.getElementById('hotList').innerHTML = res.data.map(p =>
+      `<div style="min-width:110px;cursor:pointer" onclick="location.href='318孙芳卓商品详情.html?id=${p.id}'">
          <div style="height:80px;border-radius:8px;overflow:hidden;background:#f5f5f5">
-           <img src="images/product${p.id}.jpg" style="width:100%;height:100%;object-fit:cover" alt="">
+           <img src="images/product${p.id}.jpg" onerror="this.onerror=null;this.src='images/product1.jpg'" style="width:100%;height:100%;object-fit:cover" alt="">
          </div>
          <div style="font-size:12px;margin-top:6px;color:#333;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.name}</div>
          <div class="sfz_price" style="font-size:13px">¥${p.price}</div>
        </div>`
     ).join('');
+    console.log('[sfz_front] 商品列表已渲染:', res.data.length, '个(含后台新增)');
   });
 </script>
 <!-- AI智能客服(LLM调用): 配置 + 组件 -->

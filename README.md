@@ -46,25 +46,41 @@ index(商城) ──TabBar──> play(来玩) / message(消息) / cart(购物�
 - `.icon-a-xiaoxiaoxiguanli` 消息管理
 - 另有 `.icon-sousuo` `.icon-fanhui` `.icon-shezhi` 等辅助图标
 
-## JavaScript交互效果 (共6+个)
-1. **Banner轮播** - 自动轮播+指示点点击切换 (index/play)
-2. **横向分类Tab切换** - 选中态切换+Toast提示 (index/category)
+## JavaScript交互效果 (共15个)
+1. **Banner轮播** - 自动轮播+指示点点击切换 (index)
+2. **横向分类Tab切换** - 选中态切换+Toast提示 (index)
 3. **购物车数量增减** - stepper按钮动态修改数量并实时计算总价 (cart)
 4. **复选框全选/单选** - 购物车商品选中状态联动 (cart)
 5. **搜索框聚焦效果** - 聚焦/失焦背景色变化 (所有页面)
 6. **Toast轻提示** - 操作反馈弹窗
 7. **后台面板切换** - 数据概览/商品/订单/用户Tab切换 (admin)
 8. **规格选择** - 商品详情页规格选中态切换 (detail)
+9. **商品关键词搜索** - 输入实时调用搜索接口过滤商品 (idol)
+10. **canvas图形验证码** - 随机字符+干扰线噪点+点击刷新+校验 (登录)
+11. **短信验证码倒计时** - 60秒重发倒计时+按钮禁用 (登录)
+12. **登录状态保持/退出登录** - localStorage跨页保持+一键退出 (登录/我的)
+13. **后台增删改查+搜索分页** - 弹窗表单+删除确认+关键词过滤+分页 (admin)
+14. **仪表盘canvas图表** - 柱状图+环形图由接口真实数据驱动 (admin)
+15. **AI智能客服多轮对话** - LLM接口+商品数据注入+上下文记忆 (index)
 
-## Mock数据接口 (共4个, 在 js/common.js 中 XmAPI 对象)
-1. `getBanners()` - 首页Banner轮播数据
-2. `getProducts(category)` - 商品列表数据(支持分类筛选)
-3. `getMessages()` - 消息中心列表数据
-4. `getCart()` - 购物车商品数据
+## 后端接口 (共18个, Express + MySQL, 统一返回{code,msg,data})
+1. `POST /api/auth/login` - 登录(签发token) / `GET /api/auth/me` - 当前用户
+2. `GET /api/banners` - Banner轮播数据
+3. `GET /api/products` - 商品列表(?category=筛选 / ?keyword=搜索)
+4. `GET /api/products/:id` - 商品详情
+5. `POST /api/products` / `PUT /:id` / `DELETE /:id` - 商品增删改(需登录)
+6. `GET /api/cart` - 购物车(价格实时关联商品表)
+7. `GET/POST/PUT/DELETE /api/orders` - 订单管理
+8. `GET/POST/PUT/DELETE /api/users` - 用户管理
+9. `GET /api/messages` - 消息列表
 
 ## 安装运行
-直接用浏览器打开 `index.html` 即可, 无需服务器。
-建议使用Chrome开发者工具切换到手机模拟模式 (如 iPhone 12) 查看效果。
+```
+cd backend
+npm install     # 首次
+npm start       # 启动后端(端口8318, 需本地MySQL, 配置见 backend/.env)
+```
+浏览器打开 `http://localhost:8318` 即为商城首页。
 
 ## Git提交历史(示例)
 ```
