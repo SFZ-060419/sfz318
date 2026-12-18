@@ -1,0 +1,181 @@
+/*
+ * 姓名：孙芳卓 | 学号：24002120318
+ * 时间：2026-11-20 | 大模型：GLM-5.3-Flash
+ * 首页样式：深色主题 + 玻璃拟态卡片
+ */
+
+:root {
+  --sfz_bg: #0d1024;
+  --sfz_accent: #6ea8ff;
+  --sfz_accent2: #b48cff;
+  --sfz_text: #eef1ff;
+  --sfz_text_dim: #9aa3c7;
+  --sfz_card: rgba(255, 255, 255, 0.06);
+  --sfz_card_border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: radial-gradient(1200px 600px at 20% -10%, #1b2150 0%, var(--sfz_bg) 60%);
+  color: var(--sfz_text);
+  overflow-x: hidden;
+}
+
+/* canvas 背景动画铺满全屏 */
+#sfz_canvas_bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.sfz_main {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 72px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-height: 100vh;
+}
+
+/* 顶部信息卡片 */
+.sfz_hero {
+  text-align: center;
+  background: var(--sfz_card);
+  border: 1px solid var(--sfz_card_border);
+  border-radius: 20px;
+  padding: 48px 32px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* 返回首页链接（子页面通用） */
+.sfz_home_link {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--sfz_text_dim);
+  text-decoration: none;
+  border: 1px solid var(--sfz_card_border);
+  border-radius: 999px;
+  padding: 6px 16px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sfz_home_link:hover {
+  color: var(--sfz_accent);
+  border-color: var(--sfz_accent);
+}
+
+.sfz_title {
+  font-size: 40px;
+  letter-spacing: 4px;
+  background: linear-gradient(120deg, var(--sfz_accent), var(--sfz_accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 12px;
+}
+
+.sfz_subtitle {
+  color: var(--sfz_text_dim);
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+.sfz_info {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.sfz_info_item {
+  background: rgba(110, 168, 255, 0.12);
+  border: 1px solid rgba(110, 168, 255, 0.35);
+  color: var(--sfz_accent);
+  border-radius: 999px;
+  padding: 8px 22px;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+/* 导航区 */
+.sfz_nav {
+  background: var(--sfz_card);
+  border: 1px solid var(--sfz_card_border);
+  border-radius: 20px;
+  padding: 32px;
+  backdrop-filter: blur(10px);
+}
+
+.sfz_nav_title {
+  font-size: 20px;
+  margin-bottom: 20px;
+  padding-left: 12px;
+  border-left: 4px solid var(--sfz_accent);
+}
+
+.sfz_nav_list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.sfz_nav_link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--sfz_text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--sfz_card_border);
+  border-radius: 14px;
+  padding: 20px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sfz_nav_link:hover {
+  transform: translateY(-4px);
+  border-color: var(--sfz_accent);
+  box-shadow: 0 12px 32px rgba(110, 168, 255, 0.18);
+}
+
+.sfz_nav_name {
+  font-size: 17px;
+  font-weight: bold;
+  color: var(--sfz_accent);
+}
+
+.sfz_nav_desc {
+  font-size: 13px;
+  color: var(--sfz_text_dim);
+}
+
+/* 页脚 */
+.sfz_footer {
+  text-align: center;
+  color: var(--sfz_text_dim);
+  font-size: 13px;
+  padding-bottom: 12px;
+}
+
+@media (max-width: 560px) {
+  .sfz_title { font-size: 28px; }
+  .sfz_hero { padding: 36px 20px; }
+}

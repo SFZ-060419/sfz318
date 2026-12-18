@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙芳卓 | 学号：24002120318
+  时间：2026-11-20 | 大模型：GLM-5.3-Flash
+  图书图文列表页：显示后端接口链接与数据库中的图书图文数据
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图书图文列表 | 孙芳卓的课程作业项目</title>
+  <link rel="stylesheet" href="css/sfz_style.css">
+  <link rel="stylesheet" href="css/sfz_books.css">
+</head>
+<body>
+  <main class="sfz_main">
+    <header class="sfz_hero sfz_books_hero">
+      <a class="sfz_home_link" href="index.html">← 返回首页</a>
+      <h1 class="sfz_title sfz_books_title">图书图文列表</h1>
+      <p class="sfz_subtitle">图书数据来自 MySQL 数据库表 sfz_books</p>
+      <!-- 后端接口链接 -->
+      <div class="sfz_api_bar">
+        <span class="sfz_api_label">数据接口：</span>
+        <a class="sfz_api_link" href="/api/books" target="_blank">GET /api/books</a>
+      </div>
+    </header>
+
+    <!-- 图书图文列表 -->
+    <section class="sfz_nav">
+      <div id="sfz_books_status" class="sfz_books_status">正在加载图书数据...</div>
+      <ul id="sfz_books_list" class="sfz_books_list"></ul>
+    </section>
+
+    <footer class="sfz_footer">© 2026 孙芳卓 · 24002120318</footer>
+  </main>
+
+  <script src="js/sfz_books.js"></script>
+</body>
+</html>

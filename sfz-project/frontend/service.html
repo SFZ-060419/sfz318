@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙芳卓 | 学号：24002120318
+  时间：2026-11-25 | 大模型：GLM-5.3-Flash
+  在线客服页：芳卓书屋智能客服，基于硅基流动 API + 数据库 FAQ 知识库
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线客服 | 孙芳卓的课程作业项目</title>
+  <link rel="stylesheet" href="css/sfz_style.css">
+  <link rel="stylesheet" href="css/sfz_service.css">
+</head>
+<body>
+  <main class="sfz_main">
+    <header class="sfz_hero sfz_service_hero">
+      <a class="sfz_home_link" href="index.html">← 返回首页</a>
+      <h1 class="sfz_title sfz_service_title">在线客服</h1>
+      <p class="sfz_subtitle">芳卓书屋 · 智能客服"小书"为您服务（由硅基流动 API 驱动）</p>
+      <!-- 后端接口链接 -->
+      <div class="sfz_api_bar">
+        <span class="sfz_api_label">数据接口：</span>
+        <a class="sfz_api_link" href="/api/service/chat" target="_blank">POST /api/service/chat</a>
+        <span class="sfz_api_sep">/</span>
+        <a class="sfz_api_link" href="/api/service/faq" target="_blank">GET /api/service/faq</a>
+      </div>
+    </header>
+
+    <!-- 客服窗口 -->
+    <section class="sfz_nav sfz_service_wrap">
+      <div id="sfz_service_box" class="sfz_service_box">
+        <!-- 欢迎语 -->
+        <div class="sfz_msg sfz_msg_ai">
+          <div class="sfz_msg_avatar">书</div>
+          <div class="sfz_msg_bubble">您好，我是芳卓书屋的智能客服"小书"，很高兴为您服务！您可以点击下方常见问题快速提问，或直接输入您的问题。</div>
+        </div>
+      </div>
+
+      <!-- 常见问题快捷按钮（来自数据库 sfz_faq 表） -->
+      <div class="sfz_service_faq">
+        <span class="sfz_service_faq_label">常见问题：</span>
+        <div id="sfz_service_faq_list" class="sfz_service_faq_list">
+          <span id="sfz_service_faq_status" class="sfz_service_faq_status">正在加载常见问题...</span>
+        </div>
+      </div>
+
+      <div class="sfz_service_input_bar">
+        <textarea id="sfz_service_input" class="sfz_service_input" rows="1"
+          placeholder="请输入您的问题，回车发送（Shift+回车换行）..."></textarea>
+        <button id="sfz_service_send" class="sfz_service_send" type="button">发送</button>
+      </div>
+      <div class="sfz_service_notice">人工客服工作时间：工作日 9:00-18:00</div>
+    </section>
+
+    <footer class="sfz_footer">© 2026 孙芳卓 · 24002120318</footer>
+  </main>
+
+  <script src="js/sfz_service.js"></script>
+</body>
+</html>

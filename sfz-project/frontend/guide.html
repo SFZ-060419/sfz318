@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙芳卓 | 学号：24002120318
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  「AI 测运势」原理拆解页：以本项目特色功能（每日开运测算）为核心，
+  拆解提示词人设、强制 JSON 输出、前端色卡渲染的实现，附真实踩坑与开发指令记录
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI 测运势智能应用 · 原理拆解与踩坑实录">
+    <title>AI 测运势 · 原理拆解与踩坑实录 | 孙芳卓</title>
+    <link rel="stylesheet" href="css/sfz_style.css">
+    <link rel="stylesheet" href="css/sfz_guide.css">
+</head>
+<body>
+    <div class="sfz_guide_wrap">
+        <a class="sfz_home_link" href="index.html">← 返回首页</a>
+        <nav class="sfz_guide_topnav">
+            <span class="sfz_guide_brand">AI 测运势 · 智能应用集</span>
+            <span class="sfz_status_pill" id="sfz_ai_status"><i class="sfz_status_dot"></i>检测中…</span>
+            <a class="sfz_guide_ext" href="fortune.html" target="_blank" rel="noopener">打开测算页 ↗</a>
+        </nav>
+
+        <header class="sfz_guide_hero">
+            <p class="sfz_guide_eyebrow">AI FORTUNE · 本项目核心功能拆解</p>
+            <h1 class="sfz_guide_h1">"玄学大师"其实是这样造出来的</h1>
+            <p class="sfz_guide_lead">AI 测运势页面的原理拆解与全部踩坑实录</p>
+            <p class="sfz_guide_desc">
+                输入生日和星座，AI 就告诉你今天穿什么颜色、戴什么材质——看起来很玄，
+                实际上是<b>一段人设提示词、一份强制 JSON 约定、一层前端色卡渲染</b>。
+                本页用我们自己的真实代码和数据，把这套"玄学"完整拆给你看；
+                文末附本项目开发全过程的<b>踩坑速查表</b>与<b>提示词记录</b>。
+            </p>
+        </header>
+
+        <nav class="sfz_stepnav" aria-label="章节导航">
+            <a href="#sfz_s0"><b>开篇</b>项目全景</a>
+            <a href="#sfz_s1"><b>拆解</b>三层实现</a>
+            <a href="#sfz_s2"><b>技巧</b>强制 JSON</a>
+            <a href="#sfz_s3"><b>细节</b>时效与个性化</a>
+            <a href="#sfz_s4"><b>基础</b>接入三件套</a>
+            <a href="#sfz_s5"><b>排错</b>踩坑速查</a>
+            <a href="#sfz_s6"><b>自检</b>验收清单</a>
+            <a href="#sfz_s7"><b>附录</b>提示词记录</a>
+        </nav>
+
+        <!-- 0 项目全景 -->
+        <section class="sfz_guide_section" id="sfz_s0">
+            <div class="sfz_guide_num">0</div>
+            <h2>项目全景：六个页面，一个核心玩法</h2>
+            <p class="sfz_guide_sub">本项目定位「AI 测运势」类型智能应用集</p>
+            <p>六个页面共用同一个后端与同一把密钥，其中<b>每日开运测算</b>是本项目区别于其他小组的特色功能，后面几节专门拆它。</p>
+            <table class="sfz_guide_table">
+                <tr><th>页面</th><th>接口</th><th>一句话说明</th></tr>
+                <tr><td>每日开运测算 ⭐</td><td>POST /api/fortune/ask</td><td>问 AI 今天适合什么颜色的衣服、什么材质的配饰，返回色卡与指数</td></tr>
+                <tr><td>AI 聊天</td><td>POST /api/ai/chat</td><td>多轮对话，服务商下拉框热切换</td></tr>
+                <tr><td>在线客服</td><td>POST /api/service/chat</td><td>书店客服人设，常见问题存在 MySQL 表 sfz_faq</td></tr>
+                <tr><td>知识库问答 RAG</td><td>POST /api/kb/ask</td><td>上传 docx/pptx 分块检索后作答</td></tr>
+                <tr><td>图像识别</td><td>POST /api/vision/describe</td><td>视觉模型生成图片描述</td></tr>
+                <tr><td>语音识别</td><td>POST /api/asr/transcribe</td><td>录音转文字，双通道自动降级</td></tr>
+            </table>
+        </section>
+
+        <!-- 1 三层实现 -->
+        <section class="sfz_guide_section" id="sfz_s1">
+            <div class="sfz_guide_num">1</div>
+            <h2>拆解核心：测算页的三层实现</h2>
+            <p class="sfz_guide_sub">提示词在里、JSON 在中、色卡在外</p>
+
+            <div class="sfz_guide_flow">
+                第①层 人设提示词（决定"大师"说什么）→ 第②层 JSON 约定（决定数据长什么样）→ 第③层 前端渲染（决定用户看到什么）
+            </div>
+
+            <h3 class="sfz_h3">第①层：人设提示词（节选自 sfz_fortune_controller.js）</h3>
+            <pre class="sfz_guide_code">你是「测测」风格的今日开运顾问，名叫「星语」。
+用户会提供生日或星座（也可能不提供），并询问今天适合什么颜色的衣服、
+什么材质的配饰等穿搭开运问题。
+你要结合当天日期、用户生日/星座（若有）与提问意图，
+用神秘、温暖、亲切的中文口吻给出建议。
+必须只输出一个 JSON 对象，禁止输出 markdown 代码块或 JSON 之外的任何文字…
+内容侧重规则：用户问颜色时 colors.reason 写得更具体；
+问配饰材质时 materials.desc 写得更具体…
+颜色 hex 必须真实接近该颜色名的实际色值，方便前端展示色卡。</pre>
+            <p>人设、口吻、输出格式、内容侧重四件事在这段话里一次性约定完毕。</p>
+
+            <h3 class="sfz_h3">第②层：JSON 数据约定</h3>
+            <pre class="sfz_guide_code">{
+  "greeting":  "一句 15-30 字的神秘问候，可提及星座特质",
+  "colors":    [ {"name":"颜色名", "hex":"六位色值不带#", "reason":"理由"} × 3 ],
+  "avoid_color": {"name":"慎用色", "hex":"…", "reason":"…"},
+  "materials": [ {"name":"黄金/珍珠/丝绸…", "desc":"适合的理由"} × 3 ],
+  "avoid_material": "不适合的材质及原因",
+  "scores":    {"综合运势":85, "爱情":78, "事业":88, "健康":90},
+  "lucky_number": 5,
+  "advice":    "今日一句话开运建议"
+}</pre>
+
+            <h3 class="sfz_h3">第③层：前端渲染（sfz_fortune.js）</h3>
+            <p>拿到 JSON 后按字段各归各位：<code>colors</code> 数组循环生成色卡（<code>background: #hex</code> 直接上色）、
+            <code>scores</code> 生成进度条并延迟一帧触发宽度动画、<code>lucky_number</code> 填进金色圆盘、
+            <code>avoid_color</code> 渲染成红色警示条。用户看到的"玄学界面"，每一块都是这些字段驱动出来的。</p>
+        </section>
+
+        <!-- 2 强制 JSON -->
+        <section class="sfz_guide_section" id="sfz_s2">
+            <div class="sfz_guide_num">2</div>
+            <h2>技巧一：怎么让模型"只吐 JSON"</h2>
+            <p class="sfz_guide_sub">自由发挥是大模型的天性，要靠工程手段驯服</p>
+            <p>测运势要渲染色卡和进度条，就必须拿到结构化数据。我们用了三道保险：</p>
+            <ol class="sfz_guide_steps">
+                <li><b>提示词硬约束</b>：system 里写明"必须只输出一个 JSON 对象，禁止 markdown 代码块、禁止 JSON 之外的任何文字"，并把每个字段的类型、数量（恰好 3 个）、取值范围（0-100）都写死。</li>
+                <li><b>后端剥壳</b>：返回后先去掉可能的 <code>```json</code> 包裹，再用正则 <code>/\{[\s\S]*\}/</code> 抠出第一个大括号块做 <code>JSON.parse</code>。</li>
+                <li><b>降级兜底</b>：解析失败不报错，而是把原文当作"大师的话"直接展示——页面永远有东西可看。</li>
+            </ol>
+            <div class="sfz_guide_callout sfz_callout_ok">
+                <b>实测效果</b>
+                带生日+星座的完整请求、不带个性化信息的请求均稳定返回合法 JSON；
+                空提问被前置校验拦下返回 <code>{"code":1,"msg":"请输入你的问题"}</code>。
+            </div>
+        </section>
+
+        <!-- 3 时效与个性化 -->
+        <section class="sfz_guide_section" id="sfz_s3">
+            <div class="sfz_guide_num">3</div>
+            <h2>技巧二：让"今日"真的发生在今天</h2>
+            <p class="sfz_guide_sub">大模型没有时间观念，日期要靠注入</p>
+            <p>直接问"今天运势"，模型可能给你任何一天的答案。我们在后端把<b>当天日期（含星期）</b>拼进用户消息的第一行：</p>
+            <pre class="sfz_guide_code">const sfz_user_lines = [
+  '今天的日期是：' + new Date().toLocaleDateString('zh-CN',
+    { year:'numeric', month:'long', day:'numeric', weekday:'long' }),
+  sfz_birthday ? '我的生日：' + sfz_birthday : '',
+  sfz_zodiac   ? '我的星座：' + sfz_zodiac : '',
+  '我的问题是：' + sfz_question
+].filter(Boolean);</pre>
+            <p>生日和星座按需拼接（用户不填就不发），同一天问两次，结果会带上"今天"的口吻；换一天再问，说法随之变化。temperature 设 0.7，保证同一天多次测算也有变化又不至于离谱。</p>
+        </section>
+
+        <!-- 4 接入三件套 -->
+        <section class="sfz_guide_section" id="sfz_s4">
+            <div class="sfz_guide_num">4</div>
+            <h2>基础：大模型接入三件套</h2>
+            <p class="sfz_guide_sub">六个页面共用的底层配置</p>
+            <p>测算页再花哨，底层和普通聊天接口一样：URL、模型名、密钥三项写进 <code>backend/.env</code>（已在 <code>.gitignore</code> 中，密钥不进 Git、不出现在前端），后端统一出口 <code>models/sfz_ai_client.js</code> 负责转发，并把每次发送与接收的数据打印到服务端控制台。</p>
+            <pre class="sfz_guide_code"># backend/.env（节选）
+SFZ_SILICONFLOW_URL=https://api.siliconflow.cn/v1/chat/completions
+SFZ_SILICONFLOW_API_KEY=sk-****
+SFZ_SILICONFLOW_MODEL=Qwen/Qwen2.5-7B-Instruct
+SFZ_SILICONFLOW_VISION_MODEL=Qwen/Qwen3-VL-8B-Instruct</pre>
+            <p>动手前先在命令行直接调一次接口确认密钥可用（请求体写进文件用 <code>curl --data-binary "@test.json"</code> 传，避免 PowerShell 转义坑），再开始写页面。</p>
+        </section>
+
+        <!-- 5 踩坑速查 -->
+        <section class="sfz_guide_section" id="sfz_s5">
+            <div class="sfz_guide_num">5</div>
+            <h2>踩坑速查表</h2>
+            <p class="sfz_guide_sub">每一条都在本项目里真实出现过</p>
+            <table class="sfz_guide_table">
+                <tr><th>现象</th><th>真正的原因</th><th>怎么解决</th></tr>
+                <tr><td>400 Model does not exist</td><td>模型已下架（Qwen2.5-VL-7B）</td><td>GET /v1/models 查现役模型，改 .env 后重启</td></tr>
+                <tr><td>401 Invalid API key</td><td>拿 A 平台的 Key 调 B 平台（七牛踩过）</td><td>到对应平台控制台重新生成 Key</td></tr>
+                <tr><td>no available channels</td><td>网关没部署该模型通道（七牛 ASR）</td><td>做自动降级（我们降到硅基流动 SenseVoiceSmall）</td></tr>
+                <tr><td>Failed to parse URL from undefined</td><td>.env 被编辑器旧缓冲区覆盖还原</td><td>关掉旧标签页，重写 .env 后重启服务</td></tr>
+                <tr><td>上传中文文件名乱码</td><td>multer 按 latin1 解码</td><td>控制器里做 latin1 → UTF-8 重解码</td></tr>
+                <tr><td>curl 一发就 500</td><td>PowerShell 下 JSON 转义错误</td><td>请求体写进文件，--data-binary 传参</td></tr>
+                <tr><td>改了 .env 没生效</td><td>后端没重启</td><td>重启服务（dotenv 只在启动时读取）</td></tr>
+            </table>
+            <div class="sfz_guide_callout sfz_callout_ok">
+                <b>排查思路</b>
+                遇到问题从源头往表现层追：先单独验证密钥，再隔离测试后端接口，最后才检查前端代码，能省掉大量无效修改。
+            </div>
+        </section>
+
+        <!-- 6 验收清单 -->
+        <section class="sfz_guide_section" id="sfz_s6">
+            <div class="sfz_guide_num">6</div>
+            <h2>验收清单</h2>
+            <p class="sfz_guide_sub">每一条都能当场演示 · 勾选进度自动保存在浏览器里</p>
+            <ul class="sfz_guide_check sfz_check_interactive" id="sfz_checklist">
+                <li><label><input type="checkbox" data-sfz-check="c1">密钥只出现在 backend/.env，前端源码、Git 里都搜不到</label></li>
+                <li><label><input type="checkbox" data-sfz-check="c2">测算页带生日/星座提问，返回色卡、材质、指数、幸运数字</label></li>
+                <li><label><input type="checkbox" data-sfz-check="c3">同一天多次测算结果有变化但不离谱（temperature 0.7）</label></li>
+                <li><label><input type="checkbox" data-sfz-check="c4">六个 AI 页面全部能正常返回结果</label></li>
+                <li><label><input type="checkbox" data-sfz-check="c5">故意改错密钥，页面给出友好提示而不是白屏</label></li>
+                <li><label><input type="checkbox" data-sfz-check="c6">服务端控制台打印每次发送给大模型的数据与响应</label></li>
+            </ul>
+        </section>
+
+        <!-- 7 提示词记录 -->
+        <section class="sfz_guide_section" id="sfz_s7">
+            <div class="sfz_guide_num">★</div>
+            <h2>制作流程：本项目用到的提示词</h2>
+            <p class="sfz_guide_sub">2026-11-20 起 · 按时间顺序保留真实开发指令，点右侧按钮一键复制</p>
+            <div class="sfz_prompt_list" id="sfz_prompt_list"></div>
+        </section>
+
+        <footer class="sfz_guide_footer">
+            本页为《高级网页设计与制作》课程作业 · © 2026 孙芳卓 · 24002120318
+        </footer>
+    </div>
+    <script src="js/sfz_guide.js"></script>
+</body>
+</html>

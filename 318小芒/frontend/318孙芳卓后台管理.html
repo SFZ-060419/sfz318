@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<!-- 姓名：孙芳卓 | 学号：24002120318 | 时间：2026-12-16 | 大模型：GLM-5.3-Flash | 页面：后台管理 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>318孙芳卓后台管理</title>
+<link rel="stylesheet" href="css/common.css">
+<style>
+  .sfz_admin_sidebar { display:flex; gap:0; background:#1a1a2e; overflow-x:auto; }
+  .sfz_admin_sidebar span { color:#aaa; padding:14px 16px; white-space:nowrap; font-size:13px; cursor:pointer; }
+  .sfz_admin_sidebar span.active { color:#ffd60a; border-bottom:2px solid #ffd60a; }
+  .sfz_stat_row { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px; }
+  .sfz_stat_card { background:#fff; border-radius:10px; padding:14px; }
+  .sfz_stat_num { font-size:22px; font-weight:800; margin-top:4px; }
+  .sfz_admin_panel { display:none; }
+  .sfz_admin_panel.active { display:block; }
+  .sfz_admin_btn { background:#ffd60a; padding:4px 10px; border-radius:6px; font-size:12px; cursor:pointer; }
+  .sfz_admin_btn_gray { background:#eee; color:#333; padding:4px 10px; border-radius:6px; font-size:12px; cursor:pointer; }
+  .sfz_admin_btn_red { background:#ff4d4f; color:#fff; padding:4px 10px; border-radius:6px; font-size:12px; cursor:pointer; }
+  /* 搜索框 */
+  .sfz_admin_search { width:100%; padding:8px 12px; border:1px solid #eee; border-radius:8px; font-size:13px; outline:none; margin-bottom:10px; }
+  /* 表格 */
+  .sfz_admin_table { width:100%; border-collapse:collapse; font-size:12px; }
+  .sfz_admin_table th { background:#fafafa; color:#666; padding:8px 6px; text-align:left; font-weight:600; }
+  .sfz_admin_table td { padding:8px 6px; border-bottom:1px solid #f0f0f0; color:#333; }
+  /* 新增/编辑弹窗 */
+  .sfz_modal_mask { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.45); z-index:100; align-items:center; justify-content:center; }
+  .sfz_modal_box { background:#fff; border-radius:12px; width:86%; max-width:360px; padding:18px; max-height:80vh; overflow-y:auto; }
+  .sfz_modal_input { width:100%; padding:8px 10px; border:1px solid #e5e5e5; border-radius:8px; font-size:13px; outline:none; margin-bottom:10px; font-family:inherit; }
+  .sfz_modal_label { font-size:12px; color:#666; margin-bottom:4px; display:block; }
+  /* 未登录拦截层 */
+  .sfz_login_guard { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.78); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:18px; }
+</style>
+</head>
+<body style="background:#f0f2f5;padding-bottom:0">
+
+<!-- 未登录拦截层: 未登录访问后台时全屏拦截 -->
+<div class="sfz_login_guard" id="sfzLoginGuard">
+  <div style="font-size:40px">🔒</div>
+  <div style="color:#fff;font-size:15px">未登录，无权访问后台管理</div>
+  <button class="sfz_admin_btn" style="padding:10px 28px;font-size:14px" onclick="location.href='登录.html'">去登录</button>
+  <button class="sfz_admin_btn_gray" style="padding:10px 28px;font-size:14px" onclick="location.href='318孙芳卓商城首页.html'">返回前台</button>
+</div>
+
+<!-- 顶部管理栏 -->
+<div class="sfz_navbar sfz_nav_bar" style="background:#1a1a2e;color:#fff">
+  <span style="font-size:16px;font-weight:700;color:#ffd60a">小芒后台管理</span>
+  <span id="sfzAdminUser" style="font-size:12px;color:#aaa"></span>
+  <span style="font-size:12px;color:#aaa" onclick="location.href='318孙芳卓商城首页.html'">←返回前台</span>
+</div>
+
+<!-- 管理菜单 -->
+<div class="sfz_admin_sidebar sfz_nav_menu">
+  <span class="active" onclick="switchPanel(this,'dashboard')">数据概览</span>
+  <span onclick="switchPanel(this,'products')">商品管理</span>
+  <span onclick="switchPanel(this,'orders')">订单管理</span>
+  <span onclick="switchPanel(this,'users')">用户管理</span>
+</div>
+
+<!-- 面板1: 数据概览(仪表盘, 图表由接口/管理数据真实驱动) -->
+<div class="sfz_admin_panel active" id="panel_dashboard">
+  <div class="sfz_stat_row">
+    <div class="sfz_stat_card">
+      <div style="font-size:12px;color:#999">在售商品</div>
+      <div class="sfz_stat_num" id="sfzStatProducts">0</div>
+      <div style="font-size:11px;color:#999">实时统计</div>
+    </div>
+    <div class="sfz_stat_card">
+      <div style="font-size:12px;color:#999">订单总数</div>
+      <div class="sfz_stat_num" id="sfzStatOrders">0</div>
+      <div style="font-size:11px;color:#999">实时统计</div>
+    </div>
+    <div class="sfz_stat_card">
+      <div style="font-size:12px;color:#999">注册用户</div>
+      <div class="sfz_stat_num" id="sfzStatUsers">0</div>
+      <div style="font-size:11px;color:#999">实时统计</div>
+    </div>
+    <div class="sfz_stat_card">
+      <div style="font-size:12px;color:#999">订单总金额</div>
+      <div class="sfz_stat_num" style="color:#ff4d4f" id="sfzStatAmount">¥0</div>
+      <div style="font-size:11px;color:#999">实时统计</div>
+    </div>
+  </div>
+  <div class="sfz_card" style="margin:0 12px 12px">
+    <div style="font-size:15px;font-weight:700;margin-bottom:12px">商品分类分布 (canvas柱状图)</div>
+    <canvas id="sfzChartCat"></canvas>
+  </div>
+  <div class="sfz_card" style="margin:0 12px 12px">
+    <div style="font-size:15px;font-weight:700;margin-bottom:12px">订单状态分布 (canvas环形图)</div>
+    <canvas id="sfzChartOrder"></canvas>
+    <div id="sfzChartLegend" style="display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:#666;margin-top:8px"></div>
+  </div>
+</div>
+
+<!-- 面板2: 商品管理 -->
+<div class="sfz_admin_panel" id="panel_products">
+  <div class="sfz_card" style="margin:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="font-size:15px;font-weight:700">商品列表</span>
+      <button class="sfz_admin_btn" onclick="sfz_openModal('products')">+新增</button>
+    </div>
+    <input class="sfz_admin_search" id="sfzKwProducts" placeholder="搜索商品名称/分类" oninput="sfz_onSearch('products',this.value)">
+    <div style="overflow-x:auto" id="sfzTblProducts"></div>
+    <div id="sfzPgProducts"></div>
+  </div>
+</div>
+
+<!-- 面板3: 订单管理 -->
+<div class="sfz_admin_panel" id="panel_orders">
+  <div class="sfz_card" style="margin:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="font-size:15px;font-weight:700">订单列表</span>
+      <button class="sfz_admin_btn" onclick="sfz_openModal('orders')">+新增</button>
+    </div>
+    <input class="sfz_admin_search" id="sfzKwOrders" placeholder="搜索订单号/买家" oninput="sfz_onSearch('orders',this.value)">
+    <div style="overflow-x:auto" id="sfzTblOrders"></div>
+    <div id="sfzPgOrders"></div>
+  </div>
+</div>
+
+<!-- 面板4: 用户管理 -->
+<div class="sfz_admin_panel" id="panel_users">
+  <div class="sfz_card" style="margin:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="font-size:15px;font-weight:700">用户列表</span>
+      <button class="sfz_admin_btn" onclick="sfz_openModal('users')">+新增</button>
+    </div>
+    <input class="sfz_admin_search" id="sfzKwUsers" placeholder="搜索用户昵称" oninput="sfz_onSearch('users',this.value)">
+    <div style="overflow-x:auto" id="sfzTblUsers"></div>
+    <div id="sfzPgUsers"></div>
+  </div>
+</div>
+
+<!-- 新增/编辑弹窗 -->
+<div class="sfz_modal_mask" id="sfzModalMask">
+  <div class="sfz_modal_box">
+    <div style="font-size:15px;font-weight:700;margin-bottom:14px" id="sfzModalTitle"></div>
+    <div id="sfzModalFields"></div>
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <button class="sfz_admin_btn_gray" style="flex:1;padding:10px 0" onclick="sfz_closeModal()">取消</button>
+      <button class="sfz_admin_btn" style="flex:1;padding:10px 0" onclick="sfz_submitModal()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+  /* 姓名：孙芳卓 | 学号：24002120318 | 时间：2026-12-16 | 大模型：GLM-5.3-Flash
+   * 后台管理: 登录拦截 + 商品/订单/用户增删改查(搜索/分页) + canvas仪表盘图表
+   * 数据来源: 后端接口(/api/products /orders /users), 增删改走API并输出到控制台 */
+
+  /* ---------- 未登录拦截: 未登录访问后台直接全屏拦截 ---------- */
+  var sfz_isLogin = localStorage.getItem('sfz_loginUser');
+  if (!sfz_isLogin) {
+    document.getElementById('sfzLoginGuard').style.display = 'flex';
+    console.error('[sfz_admin] 未登录, 已拦截后台访问');
+  } else {
+    var sfz_loginInfo = JSON.parse(sfz_isLogin);
+    document.getElementById('sfzAdminUser').textContent =
+      '操作员: ' + sfz_loginInfo.phone.slice(0, 3) + '****' + sfz_loginInfo.phone.slice(7);
+  }
+
+  /* ---------- 实体字段/列配置 ---------- */
+  var sfz_cols = {
+    products: [
+      { key:'id',    label:'ID' },
+      { key:'name',  label:'商品名' },
+      { key:'price', label:'价格', fmt:function(v){ return '¥' + v; } },
+      { key:'stock', label:'库存' },
+      { key:'tag',   label:'分类' }
+    ],
+    orders: [
+      { key:'no',     label:'订单号' },
+      { key:'user',   label:'买家' },
+      { key:'amount', label:'金额', fmt:function(v){ return '¥' + v; } },
+      { key:'status', label:'状态' }
+    ],
+    users: [
+      { key:'id',     label:'ID' },
+      { key:'name',   label:'昵称' },
+      { key:'level',  label:'等级' },
+      { key:'orders', label:'订单数' }
+    ]
+  };
+  var sfz_fields = {
+    products: [
+      { key:'name',  label:'商品名称', type:'text' },
+      { key:'price', label:'价格(元)', type:'number' },
+      { key:'tag',   label:'分类', type:'select', options:['促销直降','新品','限量','周边','福袋'] },
+      { key:'stock', label:'库存', type:'number' }
+    ],
+    orders: [
+      { key:'no',     label:'订单号', type:'text' },
+      { key:'user',   label:'买家', type:'text' },
+      { key:'amount', label:'金额(元)', type:'number' },
+      { key:'status', label:'状态', type:'select', options:['待付款','待发货','已发货','已完成'] }
+    ],
+    users: [
+      { key:'name',   label:'昵称', type:'text' },
+      { key:'level',  label:'等级(如 Lv.3)', type:'text' },
+      { key:'orders', label:'订单数', type:'number' }
+    ]
+  };
+
+  /* ---------- 数据层: 全部来自后端接口(需登录token), 不再本地持久化 ---------- */
+  var sfz_pageSize = 5;
+  var sfz_page = { products:1, orders:1, users:1 };
+  var sfz_kw = { products:'', orders:'', users:'' };
+  var sfz_adminData = null;
+  var SFZ_SUFFIX = { products: 'Product', orders: 'Order', users: 'User' };
+
+  function sfz_showGuard() {
+    document.getElementById('sfzLoginGuard').style.display = 'flex';
+    console.error('[sfz_admin] 未登录或token已失效, 已拦截后台访问');
+  }
+
+  function sfz_loadData() {
+    Promise.all([sfz_API.getProducts(), sfz_API.getOrders(), sfz_API.getUsers()]).then(function (rs) {
+      if (rs.some(function (r) { return r.code === 401; })) return sfz_showGuard();
+      if (rs.some(function (r) { return r.code !== 0; })) {
+        sfz_toast('接口调用失败, 请确认后端服务已启动');
+        return;
+      }
+      sfz_adminData = { products: rs[0].data, orders: rs[1].data, users: rs[2].data };
+      console.log('[sfz_admin] 已从后端加载管理数据:', sfz_adminData);
+      sfz_renderAll();
+    });
+  }
+
+  // 数据变更后重新拉取对应实体并刷新界面
+  function sfz_reload(entity) {
+    sfz_API['get' + SFZ_SUFFIX[entity]]().then(function (res) {
+      if (res.code === 401) return sfz_showGuard();
+      if (res.code !== 0) { sfz_toast('刷新失败: ' + res.msg); return; }
+      sfz_adminData[entity] = res.data;
+      sfz_renderAll();
+    });
+  }
+
+  /* ---------- 通用列表渲染(搜索 + 分页) ---------- */
+  function sfz_render(entity) {
+    var kw = sfz_kw[entity];
+    var list = sfz_adminData[entity].filter(function (row) {
+      return !kw || sfz_cols[entity].some(function (c) {
+        return String(row[c.key]).indexOf(kw) !== -1;
+      });
+    });
+    var total = list.length;
+    var pages = Math.max(1, Math.ceil(total / sfz_pageSize));
+    if (sfz_page[entity] > pages) sfz_page[entity] = pages;
+    var rows = list.slice((sfz_page[entity] - 1) * sfz_pageSize, sfz_page[entity] * sfz_pageSize);
+
+    var html = '<table class="sfz_admin_table"><thead><tr>' +
+      sfz_cols[entity].map(function (c) { return '<th>' + c.label + '</th>'; }).join('') +
+      '<th>操作</th></tr></thead><tbody>';
+    if (rows.length === 0) {
+      html += '<tr><td colspan="' + (sfz_cols[entity].length + 1) + '" style="text-align:center;color:#999;padding:20px 0">无匹配数据</td></tr>';
+    }
+    rows.forEach(function (row) {
+      html += '<tr>' + sfz_cols[entity].map(function (c) {
+        var v = row[c.key];
+        return '<td style="max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
+               (c.fmt ? c.fmt(v) : v) + '</td>';
+      }).join('') +
+      '<td style="white-space:nowrap"><span class="sfz_admin_btn" onclick="sfz_openModal(\'' + entity + '\',' + row.id + ')">编辑</span> ' +
+      '<span class="sfz_admin_btn_red" onclick="sfz_del(\'' + entity + '\',' + row.id + ')">删</span></td></tr>';
+    });
+    html += '</tbody></table>';
+    var el = document.getElementById('sfzTbl' + entity.charAt(0).toUpperCase() + entity.slice(1));
+    el.innerHTML = html;
+
+    document.getElementById('sfzPg' + entity.charAt(0).toUpperCase() + entity.slice(1)).innerHTML =
+      '<div style="display:flex;justify-content:center;align-items:center;gap:14px;padding:12px 0;font-size:12px;color:#666">' +
+      '<span class="sfz_admin_btn_gray" onclick="sfz_goPage(\'' + entity + '\',-1)">上一页</span>' +
+      '<span>第 ' + sfz_page[entity] + '/' + pages + ' 页 (共' + total + '条)</span>' +
+      '<span class="sfz_admin_btn_gray" onclick="sfz_goPage(\'' + entity + '\',1)">下一页</span></div>';
+  }
+
+  function sfz_renderAll() { sfz_render('products'); sfz_render('orders'); sfz_render('users'); sfz_renderDashboard(); }
+
+  function sfz_goPage(entity, dir) {
+    sfz_page[entity] += dir;
+    sfz_render(entity);
+  }
+  function sfz_onSearch(entity, val) {
+    sfz_kw[entity] = val.trim();
+    sfz_page[entity] = 1;
+    sfz_render(entity);
+  }
+
+  /* ---------- 新增/编辑弹窗 ---------- */
+  var sfz_modalEntity = null;
+  var sfz_modalId = null;
+  function sfz_openModal(entity, id) {
+    sfz_modalEntity = entity;
+    sfz_modalId = id || null;
+    var row = id ? sfz_adminData[entity].find(function (r) { return r.id === id; }) : null;
+    document.getElementById('sfzModalTitle').textContent = (id ? '编辑' : '新增') +
+      { products:'商品', orders:'订单', users:'用户' }[entity];
+    document.getElementById('sfzModalFields').innerHTML = sfz_fields[entity].map(function (f) {
+      var v = row ? row[f.key] : '';
+      if (f.type === 'select') {
+        return '<label class="sfz_modal_label">' + f.label + '</label><select class="sfz_modal_input" id="sfzF_' + f.key + '">' +
+          f.options.map(function (o) {
+            return '<option ' + (v === o ? 'selected' : '') + '>' + o + '</option>';
+          }).join('') + '</select>';
+      }
+      return '<label class="sfz_modal_label">' + f.label + '</label>' +
+        '<input class="sfz_modal_input" type="' + f.type + '" id="sfzF_' + f.key + '" value="' + (v === undefined ? '' : v) + '">';
+    }).join('');
+    document.getElementById('sfzModalMask').style.display = 'flex';
+  }
+  function sfz_closeModal() { document.getElementById('sfzModalMask').style.display = 'none'; }
+
+  function sfz_submitModal() {
+    var entity = sfz_modalEntity;
+    var item = {};
+    for (var i = 0; i < sfz_fields[entity].length; i++) {
+      var f = sfz_fields[entity][i];
+      var v = document.getElementById('sfzF_' + f.key).value.trim();
+      if (v === '') { sfz_toast(f.label + '不能为空'); return; }
+      item[f.key] = f.type === 'number' ? parseFloat(v) || 0 : v;
+    }
+    // 调用后端管理接口(新增/修改, 自动携带token, 未登录返回401)
+    var sfz_req = sfz_modalId
+      ? sfz_API['update' + SFZ_SUFFIX[entity]](sfz_modalId, item)
+      : sfz_API['add' + SFZ_SUFFIX[entity]](item);
+    sfz_req.then(function (res) {
+      if (res.code === 401) return sfz_showGuard();
+      if (res.code !== 0) { sfz_toast('保存失败: ' + res.msg); return; }
+      sfz_toast(sfz_modalId ? '修改成功' : '新增成功');
+      sfz_closeModal();
+      sfz_reload(entity);
+    });
+  }
+
+  /* ---------- 删除(调用后端接口, 未登录返回401) ---------- */
+  function sfz_del(entity, id) {
+    if (!confirm('确认删除该记录(ID=' + id + ')? 删除后不可恢复')) return;
+    sfz_API['delete' + SFZ_SUFFIX[entity]](id).then(function (res) {
+      if (res.code === 401) return sfz_showGuard();
+      if (res.code !== 0) { sfz_toast('删除失败: ' + res.msg); return; }
+      sfz_toast('删除成功');
+      console.log('[sfz_admin] 删除' + entity + ' id=' + id);
+      sfz_reload(entity);
+    });
+  }
+
+  /* ---------- 面板切换 ---------- */
+  function switchPanel(el, name) {
+    document.querySelectorAll('.sfz_admin_sidebar span').forEach(function (s) { s.classList.remove('active'); });
+    el.classList.add('active');
+    document.querySelectorAll('.sfz_admin_panel').forEach(function (p) { p.classList.remove('active'); });
+    document.getElementById('panel_' + name).classList.add('active');
+    if (name === 'dashboard') sfz_renderDashboard();
+  }
+
+  /* ---------- 仪表盘: 统计卡片 + canvas柱状图/环形图(数据实时驱动) ---------- */
+  function sfz_renderDashboard() {
+    var products = sfz_adminData.products;
+    var orders = sfz_adminData.orders;
+    var users = sfz_adminData.users;
+    document.getElementById('sfzStatProducts').textContent = products.length;
+    document.getElementById('sfzStatOrders').textContent = orders.length;
+    document.getElementById('sfzStatUsers').textContent = users.length;
+    var amount = orders.reduce(function (s, o) { return s + o.amount; }, 0);
+    document.getElementById('sfzStatAmount').textContent = '¥' + amount.toFixed(1);
+
+    // 只有面板可见时才画图(隐藏时canvas宽度为0)
+    if (!document.getElementById('panel_dashboard').classList.contains('active')) return;
+
+    // 柱状图: 商品分类数量
+    var catMap = {};
+    products.forEach(function (p) { catMap[p.tag] = (catMap[p.tag] || 0) + 1; });
+    var catLabels = Object.keys(catMap);
+    var catValues = catLabels.map(function (k) { return catMap[k]; });
+    sfz_drawBarChart(document.getElementById('sfzChartCat'), catLabels, catValues);
+
+    // 环形图: 订单状态分布
+    var stColors = { '待付款':'#faad14', '待发货':'#1890ff', '已发货':'#52c41a', '已完成':'#8c8c8c' };
+    var stMap = {};
+    orders.forEach(function (o) { stMap[o.status] = (stMap[o.status] || 0) + 1; });
+    var stLabels = Object.keys(stMap);
+    var stValues = stLabels.map(function (k) { return stMap[k]; });
+    sfz_drawDonut(document.getElementById('sfzChartOrder'), stLabels, stValues,
+      stLabels.map(function (k) { return stColors[k] || '#ffd60a'; }));
+    document.getElementById('sfzChartLegend').innerHTML = stLabels.map(function (k, i) {
+      return '<span style="display:flex;align-items:center;gap:4px">' +
+        '<i style="width:10px;height:10px;border-radius:2px;display:inline-block;background:' + stColors[k] + '"></i>' +
+        k + ' ' + stMap[k] + '单</span>';
+    }).join('');
+  }
+
+  function sfz_drawBarChart(cv, labels, values) {
+    var w = cv.parentNode.offsetWidth - 24;
+    if (w <= 0) return;
+    cv.width = w; cv.height = 170;
+    var ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, w, 170);
+    var max = Math.max.apply(null, values) || 1;
+    var pad = 24;
+    var bw = (w - pad * 2) / values.length;
+    for (var i = 0; i < values.length; i++) {
+      var bh = (values[i] / max) * 110;
+      var x = pad + i * bw + bw * 0.15;
+      var y = 130 - bh;
+      var g = ctx.createLinearGradient(0, y, 0, 130);
+      g.addColorStop(0, '#ffd60a'); g.addColorStop(1, '#ffb300');
+      ctx.fillStyle = g;
+      ctx.fillRect(x, y, bw * 0.7, bh);
+      ctx.fillStyle = '#666'; ctx.font = '11px Arial'; ctx.textAlign = 'center';
+      ctx.fillText(labels[i], x + bw * 0.35, 150);
+      ctx.fillStyle = '#333'; ctx.font = 'bold 11px Arial';
+      ctx.fillText(values[i], x + bw * 0.35, y - 4);
+    }
+  }
+
+  function sfz_drawDonut(cv, labels, values, colors) {
+    var w = cv.parentNode.offsetWidth - 24;
+    if (w <= 0) return;
+    cv.width = w; cv.height = 160;
+    var ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, w, 160);
+    var cx = w / 2, cy = 80, r = 58;
+    var total = values.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var start = -Math.PI / 2;
+    values.forEach(function (v, i) {
+      var ang = v / total * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, start, start + ang);
+      ctx.closePath();
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.fill();
+      start += ang;
+    });
+    // 中心镂空 + 总数
+    ctx.beginPath(); ctx.arc(cx, cy, 32, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.fillStyle = '#333'; ctx.font = 'bold 14px Arial'; ctx.textAlign = 'center';
+    ctx.fillText(total + '单', cx, cy + 5);
+  }
+
+  /* ---------- 初始化(仅已登录时从后端加载数据) ---------- */
+  if (sfz_isLogin) {
+    sfz_loadData();
+  }
+</script>
+</body>
+</html>

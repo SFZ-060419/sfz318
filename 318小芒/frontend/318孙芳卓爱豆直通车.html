@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- 姓名：孙芳卓 | 学号：24002120318 | 时间：2026-12-11 | 大模型：GLM-5.3-Flash | 页面：分类栏目页(二级) -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>318孙芳卓爱豆直通车</title>
+<link rel="stylesheet" href="css/common.css">
+<!-- iconfont图标库(Font class方式) -->
+<link rel="stylesheet" href="font_vwh32m1xcu/iconfont.css">
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<div class="sfz_navbar sfz_nav_bar">
+  <span class="sfz_icon icon-fanhui" style="cursor:pointer" onclick="history.back()"></span>
+  <span class="sfz_navbar_title">罗云熙官方周边</span>
+  <span class="sfz_icon icon-sousuo" style="cursor:pointer" id="searchToggle"></span>
+</div>
+
+<!-- 搜索栏(点击搜索图标展开, 调用搜索接口4) -->
+<div id="searchBar" style="display:none;padding:8px 12px;background:#fff;border-bottom:1px solid #eee;gap:8px;align-items:center">
+  <input id="searchInput" type="text" placeholder="搜索周边商品关键词" style="flex:1;border:1px solid #eee;border-radius:16px;padding:8px 12px;font-size:13px;outline:none">
+</div>
+
+<!-- 二级分类Tab -->
+<div class="sfz_cats sfz_nav_cats" style="border-bottom:1px solid #eee">
+  <span class="sfz_cat_item active" data-cat="">全部</span>
+  <span class="sfz_cat_item" data-cat="促销直降">促销直降</span>
+  <span class="sfz_cat_item" data-cat="新品">新品</span>
+  <span class="sfz_cat_item" data-cat="限量">限量</span>
+  <span class="sfz_cat_item" data-cat="周边">周边</span>
+  <span class="sfz_cat_item" data-cat="福袋">福袋</span>
+</div>
+
+<!-- 排序栏 -->
+<div style="display:flex;gap:20px;padding:10px 16px;background:#fff;font-size:13px;color:#666" class="sfz_sort_bar">
+  <span style="color:#111;font-weight:600;cursor:pointer" onclick="sfz_sort(this,'default')">综合</span>
+  <span style="cursor:pointer" onclick="sfz_sort(this,'sales')">销量</span>
+  <span style="cursor:pointer" onclick="sfz_sort(this,'price')">价格⇅</span>
+</div>
+
+<!-- 商品网格列表 -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px" class="sfz_main_goods" id="goodsGrid"></div>
+
+<!-- 底部Tab栏 -->
+<div class="sfz_tabbar sfz_footer_tabbar">
+  <a class="sfz_tabbar_item" href="318孙芳卓来玩.html"><span class="iconfont icon-shequ-jihuo"></span>来玩</a>
+  <a class="sfz_tabbar_item active" href="318孙芳卓商城首页.html"><span class="iconfont icon-shangcheng"></span>商城</a>
+  <a class="sfz_tabbar_item" href="318孙芳卓消息.html"><span class="iconfont sfz_msg_icon icon-a-xiaoxixiaoxiguanli"></span>消息<span class="sfz_tabbar_badge">11</span></a>
+  <a class="sfz_tabbar_item" href="318孙芳卓购物车.html"><span class="iconfont icon-gouwuchekong"></span>购物车<span class="sfz_tabbar_badge">40</span></a>
+  <a class="sfz_tabbar_item" href="318孙芳卓我的.html"><span class="iconfont icon-wode"></span>我的</a>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+  // 商品列表来自接口2(异步加载)
+  let allProducts = [];
+  let currentCat = '';
+  function renderGoods(){
+    let list = currentCat ? allProducts.filter(p=>p.tag===currentCat) : allProducts;
+    document.getElementById('goodsGrid').innerHTML = list.map(p =>
+      `<div style="background:#fff;border-radius:10px;overflow:hidden;cursor:pointer" onclick="location.href='318孙芳卓商品详情.html?id=${p.id}'">
+         <div style="height:140px;overflow;background:#f5f5f5"><img src="images/product${p.id}.jpg" style="width:100%;height:100%;object-fit:cover" alt=""></div>
+         <div style="padding:10px">
+           <div style="font-size:13px;line-height:1.4;height:36px;overflow:hidden">${p.name}</div>
+           <div style="margin-top:6px;display:flex;align-items:center;gap:6px">
+             <span class="sfz_price">¥${p.price}</span>
+             <span style="font-size:11px;color:#bbb;text-decoration:line-through">¥${p.oldPrice}</span>
+           </div>
+           <span class="sfz_tag sfz_tag_yellow" style="margin-top:6px">${p.tag}</span>
+         </div>
+       </div>`
+    ).join('');
+  }
+  // 分类切换
+  document.querySelectorAll('.sfz_cat_item').forEach(c=>{
+    c.onclick = () => {
+      document.querySelectorAll('.sfz_cat_item').forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      currentCat = c.dataset.cat;
+      renderGoods();
+    };
+  });
+  // 排序
+  function sfz_sort(el,type){
+    document.querySelectorAll('.sfz_sort_bar span').forEach(s=>{s.style.color='#666';s.style.fontWeight='normal';});
+    el.style.color='#111'; el.style.fontWeight='600';
+    if(type==='price'){
+      allProducts.sort((a,b)=>a.price-b.price);
+    } else if(type==='sales'){
+      allProducts.sort((a,b)=>b.id-a.id);
+    }
+    renderGoods();
+    sfz_toast('排序方式: '+el.textContent);
+  }
+  // 首次加载商品列表(接口2)
+  sfz_API.getProducts().then(res => {
+    if (res.code === 0) { allProducts = res.data; renderGoods(); }
+  });
+  // 搜索栏展开/收起 + 调用搜索接口4, 输入即过滤(服务端搜索)
+  document.getElementById('searchToggle').onclick = function(){
+    const bar = document.getElementById('searchBar');
+    bar.style.display = (bar.style.display === 'none') ? 'flex' : 'none';
+    document.getElementById('searchInput').focus();
+  };
+  document.getElementById('searchInput').addEventListener('input', function(){
+    sfz_API.searchProducts(this.value).then(res => {
+      if (res.code === 0) { allProducts = res.data; renderGoods(); }
+    });
+  });
+</script>
+</body>
+</html>

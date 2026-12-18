@@ -1,0 +1,229 @@
+/*
+ * 姓名：孙芳卓 | 学号：24002120318
+ * 时间：2026-11-25 | 大模型：GLM-5.3-Flash
+ * AI 聊天页样式（复用 sfz_style.css 的主题变量）
+ */
+
+.sfz_chat_hero {
+  padding: 28px 32px 24px;
+}
+
+.sfz_chat_title {
+  font-size: 28px;
+}
+
+.sfz_api_bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(110, 168, 255, 0.1);
+  border: 1px solid rgba(110, 168, 255, 0.3);
+  flex-wrap: wrap;
+}
+
+.sfz_api_label {
+  font-size: 14px;
+  color: var(--sfz_text_dim);
+}
+
+.sfz_api_link {
+  font-size: 14px;
+  color: var(--sfz_accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(110, 168, 255, 0.6);
+}
+
+.sfz_api_tip {
+  font-size: 12px;
+  color: var(--sfz_text_dim);
+}
+
+/* 平台切换条（任务三） */
+.sfz_platform_bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--sfz_card_border);
+}
+
+.sfz_platform_label {
+  font-size: 13px;
+  color: var(--sfz_text_dim);
+}
+
+.sfz_platform_select {
+  border: 1px solid rgba(110, 168, 255, 0.35);
+  background: rgba(20, 24, 48, 0.9);
+  color: var(--sfz_text);
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 4px 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+.sfz_platform_status {
+  font-size: 12px;
+  color: var(--sfz_text_dim);
+}
+
+/* 聊天窗口 */
+.sfz_chat_wrap {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.sfz_chat_box {
+  height: 440px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 6px 4px;
+  scroll-behavior: smooth;
+}
+
+/* 单条消息 */
+.sfz_msg {
+  display: flex;
+  gap: 10px;
+  max-width: 88%;
+}
+
+.sfz_msg_user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.sfz_msg_avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(135deg, #4a7bd0, #9a6bd0);
+}
+
+.sfz_msg_user .sfz_msg_avatar {
+  background: linear-gradient(135deg, #2f9e6e, #59c08a);
+}
+
+.sfz_msg_bubble {
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--sfz_card_border);
+  color: var(--sfz_text);
+}
+
+.sfz_msg_user .sfz_msg_bubble {
+  background: rgba(110, 168, 255, 0.16);
+  border-color: rgba(110, 168, 255, 0.35);
+}
+
+.sfz_msg_bubble.sfz_msg_error {
+  color: #ff9d9d;
+  border-color: rgba(255, 120, 120, 0.4);
+  background: rgba(255, 100, 100, 0.08);
+}
+
+.sfz_msg_bubble .sfz_msg_cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  vertical-align: -2px;
+  background: var(--sfz_accent);
+  animation: sfz_blink 0.9s infinite;
+}
+
+@keyframes sfz_blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* 工具行 */
+.sfz_chat_tools {
+  display: flex;
+  justify-content: flex-end;
+  margin: 10px 0 6px;
+}
+
+.sfz_chat_clear {
+  background: none;
+  border: 1px solid var(--sfz_card_border);
+  color: var(--sfz_text_dim);
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 5px 14px;
+  cursor: pointer;
+}
+
+.sfz_chat_clear:hover {
+  color: #ff9d9d;
+  border-color: rgba(255, 120, 120, 0.4);
+}
+
+/* 输入区 */
+.sfz_chat_input_bar {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--sfz_card_border);
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.sfz_chat_input {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--sfz_text);
+  font-size: 14px;
+  line-height: 1.6;
+  font-family: inherit;
+  max-height: 120px;
+}
+
+.sfz_chat_input::placeholder {
+  color: rgba(230, 234, 254, 0.35);
+}
+
+.sfz_chat_send {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 22px;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #4a7bd0, #7b5cd6);
+}
+
+.sfz_chat_send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sfz_chat_send:not(:disabled):hover {
+  filter: brightness(1.15);
+}

@@ -1,0 +1,50 @@
+/*
+ * 姓名：孙芳卓 | 学号：24002120318
+ * 时间：2026-11-25 | 大模型：GLM-5.3-Flash
+ * 语音识别页样式
+ */
+
+.sfz_asr_record_bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.sfz_asr_record_btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 26px;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #d05a4a, #b0355f);
+}
+
+.sfz_asr_record_btn.sfz_asr_recording {
+  background: linear-gradient(135deg, #8a8a8a, #555);
+}
+
+.sfz_asr_record_btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sfz_asr_timer {
+  font-size: 18px;
+  color: var(--sfz_text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sfz_asr_player_wrap {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.sfz_asr_player {
+  height: 36px;
+  border-radius: 8px;
+}

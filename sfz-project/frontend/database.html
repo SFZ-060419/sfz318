@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙芳卓 | 学号：24002120318
+  时间：2026-11-20 | 大模型：GLM-5.3-Flash
+  数据库连接测试页：输入用户名密码，调用后端接口连接 MySQL
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接 | 孙芳卓的课程作业项目</title>
+  <link rel="stylesheet" href="css/sfz_style.css">
+  <link rel="stylesheet" href="css/sfz_database.css">
+</head>
+<body>
+  <main class="sfz_main">
+    <header class="sfz_hero sfz_db_hero">
+      <a class="sfz_home_link" href="index.html">← 返回首页</a>
+      <h1 class="sfz_title sfz_db_title">数据库连接</h1>
+      <p class="sfz_subtitle">输入 MySQL 用户名与密码，测试数据库连接</p>
+    </header>
+
+    <!-- 连接表单 -->
+    <section class="sfz_nav">
+      <form id="sfz_db_form" class="sfz_db_form" autocomplete="off">
+        <label class="sfz_field">
+          <span class="sfz_field_label">主机地址</span>
+          <input class="sfz_input" type="text" id="sfz_host" value="localhost" readonly>
+        </label>
+        <label class="sfz_field">
+          <span class="sfz_field_label">用户名</span>
+          <input class="sfz_input" type="text" id="sfz_username" value="root" required>
+        </label>
+        <label class="sfz_field">
+          <span class="sfz_field_label">密码</span>
+          <input class="sfz_input" type="password" id="sfz_password" value="Sfz060419" required>
+        </label>
+        <button class="sfz_btn" type="submit" id="sfz_submit_btn">连 接</button>
+      </form>
+
+      <!-- 结果提示 -->
+      <div id="sfz_result" class="sfz_result sfz_result_hidden"></div>
+    </section>
+
+    <footer class="sfz_footer">© 2026 孙芳卓 · 24002120318</footer>
+  </main>
+
+  <script src="js/sfz_database.js"></script>
+</body>
+</html>
